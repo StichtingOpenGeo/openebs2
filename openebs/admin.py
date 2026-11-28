@@ -1,10 +1,12 @@
 from builtins import object
+from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin, GroupAdmin
 from django.contrib.auth.models import User, Group
 from django.contrib.sites.models import Site
 
 from django.utils.translation import gettext_lazy as _
+from kv1.models import DataOwner
 from openebs.models import Kv15Stopmessage, Kv15Log, Kv15Scenario, UserProfile, Kv15MessageStop, Kv15ScenarioMessage, \
     Kv17Change, Kv17JourneyChange, \
     Kv1StopFilter, Kv1StopFilterStop
@@ -94,8 +96,17 @@ class MyGroupAdmin(PermissionFilterMixin, GroupAdmin):
     pass
 
 
+class UserProfileForm(forms.ModelForm):
+    company = forms.ChoiceField(choices=DataOwner.choices, label=_("Vervoerder"))
+
+    class Meta(object):
+        model = UserProfile
+        fields = '__all__'
+
+
 class ProfileInline(admin.StackedInline):
     model = UserProfile
+    form = UserProfileForm
     can_delete = False
     verbose_name_plural = _("profiel")
 

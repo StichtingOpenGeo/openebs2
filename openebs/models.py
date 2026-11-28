@@ -40,12 +40,12 @@ def get_start_service():
 class UserProfile(models.Model):
     """ Store additional user data as we don't really want a custom user model perse """
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    company = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    company = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
 
 
 class Kv15Log(models.Model):
     timestamp = models.DateTimeField(auto_now=True)
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    dataownercode = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
     messagecodedate = models.DateField()
     messagecodenumber = models.IntegerField()
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -105,7 +105,7 @@ class MessageStatus(object):
 class Kv15Stopmessage(models.Model):
     id = models.AutoField(primary_key=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    dataownercode = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
     messagecodedate = models.DateField(verbose_name=_("Datum"), default=now)
     messagecodenumber = models.IntegerField(verbose_name=_("Volgnummer"))
 
@@ -288,7 +288,7 @@ class Kv15MessageStop(models.Model):
 
 class Kv15Scenario(models.Model):
     name = models.CharField(max_length=50, blank=True, verbose_name=_("Naam scenario"))
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    dataownercode = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
     description = models.CharField(max_length=255, blank=True, verbose_name=_("Omschrijving scenario"))
 
     def __str__(self):
@@ -352,7 +352,7 @@ class Kv15Scenario(models.Model):
 class Kv15ScenarioMessage(models.Model):
     """ This stores a 'template' to be used for easily constructing normal KV15 messages """
     scenario = models.ForeignKey(Kv15Scenario, related_name='messages', on_delete=models.CASCADE)
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    dataownercode = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
     messagepriority = models.CharField(max_length=10, choices=MESSAGEPRIORITY, default='PTPROCESS',
                                        verbose_name=_("Prioriteit"))
     messagetype = models.CharField(max_length=10, choices=MESSAGETYPE, default='GENERAL',
@@ -412,7 +412,7 @@ class Kv17Change(models.Model):
     """
     Container for a kv17 change for a particular journey
     """
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE, verbose_name=_("Vervoerder"))
+    dataownercode = models.CharField(max_length=10, verbose_name=_("Vervoerder"))
     operatingday = models.DateField(verbose_name=_("Datum"))
     begintime = models.DateTimeField(null=True, blank=True, default=get_start_service, verbose_name=_("Ingangstijd"))
     endtime = models.DateTimeField(null=True, blank=True, default=get_end_service, verbose_name=_("Eindtijd"))

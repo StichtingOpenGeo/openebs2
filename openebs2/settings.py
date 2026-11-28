@@ -67,6 +67,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'openebs2.context_processors.social_login',
+                'openebs2.context_processors.dataowners',
             ],
         },
     },

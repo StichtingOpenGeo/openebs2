@@ -6,7 +6,7 @@ from datetime import time
 
 from django.contrib.gis.db import models
 from jsonfield import JSONField
-from kv15.enum import DATAOWNERCODE, STOPTYPES
+from kv15.enum import STOPTYPES
 from django.utils.translation import gettext_lazy as _
 
 from utils.time import get_operator_date
@@ -14,8 +14,30 @@ from utils.time import get_operator_date
 log = logging.getLogger('openebs.models.kv1')
 
 
+class DataOwner(models.Model):
+    """ A transport operator (KV1/KV15/KV17 DataOwnerCode). Managed via the admin. """
+    code = models.CharField(max_length=10, primary_key=True, verbose_name=_("Code"))
+    name = models.CharField(max_length=100, verbose_name=_("Naam"))
+    logo = models.CharField(max_length=100, null=True, blank=True,
+                            help_text=_("Pad naar logo in static, bijv. img/logos/htm.png"))
+    active = models.BooleanField(default=True, verbose_name=_("Actief"),
+                                 help_text=_("Tonen in de vervoerderkeuze voor beheerders"))
+
+    class Meta(object):
+        ordering = ['name']
+        verbose_name = _('Vervoerder')
+        verbose_name_plural = _('Vervoerders')
+
+    def __str__(self):
+        return "%s (%s)" % (self.name, self.code)
+
+    @staticmethod
+    def choices():
+        return [(d.code, d.name) for d in DataOwner.objects.all()]
+
+
 class Kv1Line(models.Model):
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE)
+    dataownercode = models.CharField(max_length=10)
     lineplanningnumber = models.CharField(max_length=10)
     publiclinenumber = models.CharField(max_length=10)
     headsign = models.CharField(max_length=100)
@@ -39,7 +61,7 @@ class Kv1Line(models.Model):
 
 class Kv1Stop(models.Model):
     userstopcode = models.CharField(max_length=10)
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE)
+    dataownercode = models.CharField(max_length=10)
     timingpointcode = models.CharField(max_length=10)  # Note, unique, but not per stop
     quaycoderef = models.CharField(max_length=32, null=True, blank=True)
     original_ref = models.CharField(max_length=255, null=True, blank=True)  # RID operator_id, i.e. NL:HTM:ScheduledStopPoint:R9006
@@ -76,7 +98,7 @@ class Kv1Stop(models.Model):
 
 
 class Kv1Journey(models.Model):
-    dataownercode = models.CharField(max_length=10, choices=DATAOWNERCODE)
+    dataownercode = models.CharField(max_length=10)
     line = models.ForeignKey(Kv1Line, related_name="journeys",
                              on_delete=models.CASCADE)  # Represent lineplanningnumber\
     journeynumber = models.PositiveIntegerField()  # 0 - 999999

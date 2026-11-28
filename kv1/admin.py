@@ -13,6 +13,16 @@ class LineAdmin(admin.ModelAdmin):
 admin.site.register(Kv1Line, LineAdmin)
 
 
+class DataOwnerAdmin(admin.ModelAdmin):
+    model = DataOwner
+    list_display = ('code', 'name', 'active')
+    list_filter = ('active',)
+    search_fields = ('code', 'name')
+
+
+admin.site.register(DataOwner, DataOwnerAdmin)
+
+
 class StopAdmin(OSMGeoAdmin):
     model = Kv1Stop
     list_display = ('name', 'userstopcode', 'dataownercode')
