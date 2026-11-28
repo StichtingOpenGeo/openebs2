@@ -1,26 +1,3 @@
-DATAOWNERCODE = (
-    ('ARR', 'Arriva'),
-    ('VTN', 'Veolia'),
-    ('CXX', 'Connexxion'),
-    ('EBS', 'EBS'),
-    ('GVB', 'GVB'),
-    ('HTM', 'HTM'),
-    ('NS',  'Nederlandse Spoorwegen'),
-    ('RET', 'RET'),
-    ('SYNTUS', 'Syntus'),
-    ('KEOLIS', 'Keolis'),
-    ('QBUZZ', 'Qbuzz'),
-    ('TCR', 'Taxi Centrale Renesse'),
-    ('GOVI', 'GOVI'),
-    ('WSF', 'Westerschelde Ferry'),
-    ('ZTM', 'Gemeente Zoetermeer'),
-    ('TESO', 'TESO'),
-    ('DOEKSEN', 'Rederij Doeksen'),
-    ('WPD', 'Wagenborg Passagiersdiensten'),
-    ('MLN', 'Miljoenenlijn'),
-    ('OVCN', 'Stichting Openbaar Vervoer Collectie Nederland'),
-)
-
 MESSAGEPRIORITY = (
     ('CALAMITY', 'Calamiteit'),
     ('PTPROCESS', 'OV'),
