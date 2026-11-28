@@ -1,20 +1,20 @@
 {% load i18n %}
 <div class="col-lg-4">
     <h2>Lijn</h2>
-    <div class="panel-group" id="my-accordion">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a class="accordion-toggle" id="line_button" data-toggle="collapse" data-parent="#my-accordion"
+    <div id="my-accordion">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <a class="accordion-toggle" id="line_button" data-bs-toggle="collapse"
                        href="#searchLine">Zoek op lijn</a></h4>
             </div>
-            <div id="searchLine" class="panel-collapse collapse in" aria-expanded="false">
+            <div id="searchLine" data-bs-parent="#my-accordion" class="px-2 collapse show" aria-expanded="false">
                 <br/>
                 <div class="input-group">
-                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
+                    <span class="input-group-text"><span class="bi bi-search"></span></span>
                     <input type="text" class="form-control" id="line_search" placeholder="{% trans 'Lijnnummer of eindbestemming' %}">
                 </div><br />
-                <table class="table table-condensed table-hover">
+                <table class="table table-sm table-hover">
                     <thead>
                         <tr>
                             <th>{% trans "Lijn" %}</th>
@@ -30,19 +30,19 @@
                 </table>
             </div>
         </div>
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h4 class="panel-title">
-                    <a class="accordion-toggle" id="stopline_button" data-toggle="collapse" data-parent="#my-accordion"
+        <div class="card mb-3">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <a class="accordion-toggle" id="stopline_button" data-bs-toggle="collapse"
                        href="#searchStopLine">Zoek lijn(en) bij halte</a></h4>
             </div>
-            <div id="searchStopLine" class="panel-collapse collapse" aria-expanded="false">
+            <div id="searchStopLine" data-bs-parent="#my-accordion" class="px-2 collapse" aria-expanded="false">
                 <br/>
                 <div class="input-group">
-                    <span class="input-group-addon"><span class="glyphicon glyphicon-search"></span></span>
+                    <span class="input-group-text"><span class="bi bi-search"></span></span>
                     <input type="text" class="form-control" id="haltelijn_search" placeholder="{% trans 'Haltenummer of -naam' %}">
                 </div><br />
-                <table class="table table-condensed table-hover">
+                <table class="table table-sm table-hover">
                     <thead>
                         <tr>
                             <th class="col-sm-2">{% trans "Halte" %}</th>
@@ -57,7 +57,7 @@
                     </tbody>
                 </table>
                 <br />
-                <table class="table table-condensed table-hover">
+                <table class="table table-sm table-hover">
                     <thead>
                         <tr>
                             <th class="col-sm-2">{% trans "Lijn" %}</th>

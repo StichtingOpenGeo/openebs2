@@ -6,7 +6,7 @@
 {% block content %}
 
   <h1>{% trans "Filters" %}</h1>
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr>
         <th class="col-lg-4">{% trans "Naam"%}</th>
         <th class="col-lg-6">&nbsp;</th>
@@ -14,15 +14,15 @@
   {% for filter in object_list %}
       <tr>
         <td>{{ filter.name }}</td>
-        <td class="text-right">
+        <td class="text-end">
             <form method="post" action="{% url "filter_delete" filter.pk %}">
                 {% csrf_token %}
-                <button class="btn btn-danger pull-right">
-                    <span class="glyphicon glyphicon-trash"></span> {% trans "Verwijder" %}
+                <button class="btn btn-danger float-end">
+                    <span class="bi bi-trash"></span> {% trans "Verwijder" %}
                 </button>
             </form>
-            <a href="{% url "filter_edit" filter.pk %}" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-edit"></span> {% trans "Bewerk" %}&nbsp;
+            <a href="{% url "filter_edit" filter.pk %}" class="btn btn-link float-end">
+                <span class="bi bi-pencil-square"></span> {% trans "Bewerk" %}&nbsp;
             </a>
         </td>
     </tr>
@@ -32,7 +32,7 @@
           {% csrf_token %}
           <div class="controls">
             <input name="name" placeholder="Nieuwe filter" class="form-control short">
-            <input type="submit" value="{% trans 'Toevoegen' %}" class="btn btn-success pull-right">
+            <input type="submit" value="{% trans 'Toevoegen' %}" class="btn btn-success float-end">
           </div>
           </form>
       </td>

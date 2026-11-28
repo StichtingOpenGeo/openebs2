@@ -7,15 +7,15 @@
     <h2>{% trans "Scenario" %} <em>{{scenario.name}}</em> {% trans " inplannen" %}</h2>
     <div class="row">
         <div class="col-sm-6 col-lg-6">
-            <div class="panel panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">{% trans "Nieuwe berichten" %}</h3>
+            <div class="card mb-3 card-primary">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">{% trans "Nieuwe berichten" %}</h3>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <p><strong>{% trans "Je gaat de volgende berichten inplannen:" %}</strong><p>
                     <ul>
                     {% for msg in scenario.messages.all %}
-                        <li>{{ msg.messagecontent }} <a class="halte-count" data-title="{% trans 'Haltes bij bericht' %}" data-html="true" data-content="{% include 'openebs/snippet_scenario-halte-list.html' %}">
+                        <li>{{ msg.messagecontent }} <a class="halte-count" data-bs-title="{% trans 'Haltes bij bericht' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_scenario-halte-list.html' %}">
                             ({{ msg.stops.count }} haltes)</a></li>
                     {% endfor %}
                     </ul>
@@ -26,11 +26,11 @@
                     </p>
                 </div>
             </div>
-            <div class="panel panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">{% trans "Begin- en eindtijd" %}</h3>
+            <div class="card mb-3 card-primary">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">{% trans "Begin- en eindtijd" %}</h3>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <p></p>
                     <form method="post" class="form" action="{% url 'scenario_plan' scenario.id %}">
                         {% crispy form form.helper %}
@@ -38,22 +38,22 @@
                 </div>
             </div>
             {% comment %} TODO Finish this!
-            <div class="panel panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">{% trans "Te verwijderen berichten" %}</h3>
+            <div class="card mb-3 card-primary">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">{% trans "Te verwijderen berichten" %}</h3>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     <p><strong>{% trans "Op basis van de geselecteerde tijden, worden de volgende berichten eerst verwijderd:" %}</strong><p>
                     <button class="btn btn-danger">{% trans "Berichten verwijderen en scenario inplannen" %}</button>
                 </div>
             </div>{% endcomment %}
         </div>
         <div class="col-sm-6 col-lg-6">
-            <div class="panel panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">{% trans "Haltes" %}</h3>
+            <div class="card mb-3 card-primary">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">{% trans "Haltes" %}</h3>
                 </div>
-                <div class="panel-body">
+                <div class="card-body">
                     {% leaflet_map "scenario_map" callback="main_map_init" %}
                 </div>
             </div>
@@ -68,16 +68,16 @@
 
 {% block extra_js %}
     {% leaflet_js %}
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/core.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/widget.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/mouse.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/selectable.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
     <script src="{% static 'js/plan_scenario.js' %}"></script>
 {% endblock %}
 
 {% block js_init %}
     getScenarioMessages('{{ scenario.id }}');
-    $('.halte-count').popover({ trigger: 'hover' });
+    initPopovers('.halte-count', {trigger: 'hover'});
     $('body').on('change', '#id_messagestarttime', function() {
         updateEndtime();
     });

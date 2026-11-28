@@ -5,21 +5,21 @@
 
 {% block content %}
     <h1>{% trans "Bewerk filter" %}</h1>
-    <form method="post" class="form-horizontal" action="{% url 'filter_edit' object.id %}">
+    <form method="post" class="form" action="{% url 'filter_edit' object.id %}">
         {% csrf_token %}
-        <div class="form-group">
-            <label class="col-md-2 control-label" for="field_name">Naam</label>
+        <div class="row mb-3">
+            <label class="col-md-2 col-form-label" for="field_name">Naam</label>
             <div class="col-md-3">
                 <input name="name" id="field_name" class="form-control" maxlength="25" value="{{ object.name }}">
             </div>
         </div>
-        <input type="submit" value="{% trans 'Opslaan' %}" class="btn btn-primary pull-right" />
+        <input type="submit" value="{% trans 'Opslaan' %}" class="btn btn-primary float-end" />
     </form>
 
     <h2>{% trans "Haltes" %}</h2>
-    <form class="form-horizontal">
-        <div class="form-group">
-            <label for="autocomplete" class="col-md-2 control-label">Voeg een halte toe: </label>
+    <form class="form">
+        <div class="row mb-3">
+            <label for="autocomplete" class="col-md-2 col-form-label">Voeg een halte toe: </label>
             <div class="col-md-3">
                 <input id="autocomplete" class="form-control" placeholder="Haltenaam of TPC" >
             </div>
@@ -32,7 +32,7 @@
                     <td><img class="user-icon" src="{% get_static_prefix %}img/logos/{{ filter_stop.stop.dataownercode|lower }}.png" /></td>
                     <td>{{ filter_stop.stop.name }}</td>
                     <td>{{ filter_stop.stop.timingpointcode }}</td>
-                    <td><button class="btn btn-del btn-danger pull-right"><i class="glyphicon glyphicon-trash"></i> Verwijderen</button></td>
+                    <td><button class="btn btn-del btn-danger float-end"><i class="bi bi-trash"></i> Verwijderen</button></td>
                 </tr>
             {% empty %}
                 <tr id="no_stops"><td colspan="3" class="text-center"><em>Nog geen haltes toegevoegd</em></td></tr>
@@ -43,9 +43,9 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script type="text/javascript" src="{% static 'bower_components/handlebars/handlebars.min.js' %}"></script>
-    <script type="text/javascript" src="{% static 'bower_components/lodash/lodash.min.js' %}"></script>
-    <script type="text/javascript" src="{% static 'bower_components/typeahead.js/dist/typeahead.bundle.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'vendor/handlebars/handlebars.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'vendor/lodash/lodash.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'vendor/typeahead/typeahead.bundle.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'js/csrf.js' %}"></script>
     {% include "openebs/snippet_autocomplete.html" %}
     <script type="text/javascript">

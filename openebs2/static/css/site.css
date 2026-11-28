@@ -1,8 +1,43 @@
-* {
-  font-family: 'Roboto', sans-serif;
-}
+/* --- Bootstrap 3 compatibility ------------------------------------------
+   Kept so the existing page JS keeps working without rewriting every call. */
+.hidden, .hide { display: none !important; }
+
+/* Table row states toggled from JS (BS3 used .success etc. on <tr>). */
+.table > :not(caption) > tr.success { --bs-table-bg-state: var(--bs-success-bg-subtle); }
+.table > :not(caption) > tr.warning { --bs-table-bg-state: var(--bs-warning-bg-subtle); }
+.table > :not(caption) > tr.danger  { --bs-table-bg-state: var(--bs-danger-bg-subtle); }
+.table > :not(caption) > tr.info    { --bs-table-bg-state: var(--bs-info-bg-subtle); }
+
+/* Coloured card headers (formerly .panel-primary etc.). */
+.card-primary { border-color: var(--bs-primary); }
+.card-primary > .card-header { background-color: var(--bs-primary); color: #fff; }
+.card-success { border-color: var(--bs-success); }
+.card-success > .card-header { background-color: var(--bs-success); color: #fff; }
+.card-info    { border-color: var(--bs-info); }
+.card-info > .card-header { background-color: var(--bs-info-bg-subtle); }
+.card-warning { border-color: var(--bs-warning); }
+.card-warning > .card-header { background-color: var(--bs-warning-bg-subtle); }
+.card-danger  { border-color: var(--bs-danger); }
+.card-danger > .card-header { background-color: var(--bs-danger); color: #fff; }
+.card-header a { color: inherit; text-decoration: none; }
+.card-header .card-title { font-size: 1.1rem; }
+
+/* Field errors from the floppyforms row templates. */
+.has-error .form-control, .has-error .form-select { border-color: var(--bs-form-invalid-border-color); }
+.has-error .form-label, .has-error .col-form-label { color: var(--bs-form-invalid-color); }
+
+/* ui-bootstrap (ferry page) still marks open modals with .in instead of .show. */
+.modal.fade.in { opacity: 1; }
+.modal.fade.in .modal-dialog { transform: none; }
+.modal-backdrop.fade.in { opacity: var(--bs-backdrop-opacity); }
+
+/* --- Site styles -------------------------------------------------------- */
+body { background-color: var(--bs-body-bg); }
+h1 { font-weight: 600; letter-spacing: -0.01em; margin-bottom: 1rem; }
+.btn .bi, .nav-link .bi, .dropdown-item .bi { margin-right: 0.15em; }
 img.user-icon {
-    width: 36px;
+    width: 28px;
+    vertical-align: middle;
 }
 
 table.openebs-stops tbody tr td{
@@ -39,9 +74,9 @@ span.stop-selection,span.trip-selection{
     max-width: none;
     min-width: none;
 }
-.badge-success { background-color: #5cb85c; }
-.badge-warning { background-color: #f0ad4e; }
-.badge-danger { background-color: #d9534f }
+.badge-success { background-color: var(--bs-success); }
+.badge-warning { background-color: var(--bs-warning); color: var(--bs-dark); }
+.badge-danger { background-color: var(--bs-danger); }
 .btn-tall {
     height: 150px;
 }
@@ -126,48 +161,25 @@ span.stop-selection,span.trip-selection{
 }
 .twitter-typeahead .tt-query,
 .twitter-typeahead .tt-hint {
-    margin-bottom: 0;
-}
-.tt-hint {
     display: none;
-    width: 100%;
-    height: 38px;
-    padding: 8px 12px;
-    font-size: 14px;
-    line-height: 1.428571429;
-    color: #999;
-    vertical-align: middle;
-    background-color: #ffffff;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
-    -webkit-transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
-    transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
 }
 .tt-menu {
     min-width: 220px;
     margin-top: 2px;
-    padding: 5px 0;
-    background-color: #ffffff;
-    border: 1px solid #cccccc;
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    border-radius: 4px;
-    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
-    background-clip: padding-box;
-
+    padding: 0.25rem 0;
+    background-color: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius);
+    box-shadow: var(--bs-box-shadow);
 }
 .tt-suggestion {
     display: block;
-    padding: 3px 20px;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
 }
-.tt-suggestion:hover {
+.tt-suggestion:hover, .tt-suggestion.tt-cursor {
     color: #fff;
-    background-color: #428bca;
-}
-.tt-suggestion.tt-is-under-cursor a {
-    color: #fff;
+    background-color: var(--bs-primary);
 }
 .tt-suggestion p {
     margin: 0;
@@ -288,9 +300,8 @@ span.stop-selection,span.trip-selection{
     background-color: #D3D1D0;
 }
 
-#halte-count .popover {
-    width: 400px;
-    max-width:none;
+.popover {
+    --bs-popover-max-width: 400px;
 }
 
 #shorten_buttons {
@@ -299,5 +310,5 @@ span.stop-selection,span.trip-selection{
 }
 
 .shortened {
-    background: eb34ba;
+    background: #eb34ba;
 }

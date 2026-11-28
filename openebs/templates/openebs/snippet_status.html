@@ -1,34 +1,34 @@
 {% load i18n %}
-<span class="pull-right">
+<span class="float-end">
     {% if status == 0 %}
         &nbsp;
     {% elif status == 1 %}
-        <span class="label label-success">
-            <span class="glyphicon glyphicon-ok"></span>
+        <span class="badge text-bg-success">
+            <span class="bi bi-check-lg"></span>
         </span>
     {% elif status == 2 %}
-        <span class="label label-success" title="{% trans 'Teruggemeld' %}">
-            <span class="glyphicon glyphicon-ok"></span>&nbsp;<span class="glyphicon glyphicon-ok"></span>
+        <span class="badge text-bg-success" title="{% trans 'Teruggemeld' %}">
+            <span class="bi bi-check-lg"></span>&nbsp;<span class="bi bi-check-lg"></span>
         </span>
     {% elif status == 5 %}
-        <span class="label label-success" title="{% trans 'Teruggemeld van bron' %}">
-            <span class="glyphicon glyphicon-trash"></span>
+        <span class="badge text-bg-success" title="{% trans 'Teruggemeld van bron' %}">
+            <span class="bi bi-trash"></span>
         </span>
     {% elif status == 6 %}
-        <span class="label label-success" title="{% trans 'Verwijderd' %}">
-            <span class="glyphicon glyphicon-trash"></span>
+        <span class="badge text-bg-success" title="{% trans 'Verwijderd' %}">
+            <span class="bi bi-trash"></span>
         </span>
     {% elif status == 7 %}
-        <span class="label label-success" title="{% trans 'Verwijderd en teruggemeld' %}">
-            <span class="glyphicon glyphicon-trash"></span>&nbsp;<span class="glyphicon glyphicon-ok"></span>
+        <span class="badge text-bg-success" title="{% trans 'Verwijderd en teruggemeld' %}">
+            <span class="bi bi-trash"></span>&nbsp;<span class="bi bi-check-lg"></span>
         </span>
     {% elif status == 11 %}
-        <span class="label label-warning" title="{% trans 'Bericht opgeslagen, fout tijdens versturen' %}">
-            <span class="glyphicon glyphicon-warning-sign"></span>
+        <span class="badge text-bg-warning" title="{% trans 'Bericht opgeslagen, fout tijdens versturen' %}">
+            <span class="bi bi-exclamation-triangle"></span>
         </span>
     {% elif status == 12 %}
-        <span class="label label-warning" title="{% trans 'Fout tijdens bijwerken of verwijderen' %}">
-            <span class="glyphicon glyphicon-trash"></span>&nbsp;<span class="glyphicon glyphicon-warning-sign"></span>
+        <span class="badge text-bg-warning" title="{% trans 'Fout tijdens bijwerken of verwijderen' %}">
+            <span class="bi bi-trash"></span>&nbsp;<span class="bi bi-exclamation-triangle"></span>
         </span>
     {% endif %}
 </span>

@@ -11,10 +11,10 @@
       {% if perms.openebs.add_change %}
         <div class="btn-group" style="float: right;">
             <a class="btn btn-success" href="{% url 'change_add' %}">
-                <span class="glyphicon glyphicon-plus"></span> {% trans "Nieuwe aanpassing" %}
+                <span class="bi bi-plus-lg"></span> {% trans "Nieuwe aanpassing" %}
             </a>
             <a class="btn btn-warning" href="{% url 'shorten_add' %}">
-                <span class="glyphicon glyphicon-plus"></span> {% trans "Nieuwe inkorting" %}
+                <span class="bi bi-plus-lg"></span> {% trans "Nieuwe inkorting" %}
             </a>
         </div>
       {% endif %}
@@ -39,15 +39,15 @@
   {% endif %}
 </div>
 <h2>Herstelde Aanpassingen</h2>
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr id="highlight">
         <th class="col-sm-2">{% trans "Ritdatum" %}</th>
         <th class="col-sm-2">{% trans "Begintijd" %}</th>
         <th class="col-sm-2">{% trans "Eindtijd" %}</th>
         <th class="col-sm-2">{% trans "Lijn" %}</th>
         <th class="col-sm-5">{% trans "Rit" %}</th>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="glyphicon glyphicon-scissors" title="Rit ingekort"></span></td>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="glyphicon glyphicon-ban-circle" title="Niet gevolgd"></span></td>
+        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-scissors" title="Rit ingekort"></span></td>
+        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-slash-circle" title="Niet gevolgd"></span></td>
         <th class="col-sm-3">&nbsp;</th>
   </tr>
   {% for msg in recovered_list %}
@@ -71,13 +71,13 @@
             <td style="vertical-align:middle; align:center;" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Rit niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Rit niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center">
@@ -85,7 +85,7 @@
                 <form method="post" action="{% url 'change_redo' msg.id %}">
                     {% csrf_token %}
                     <button class="btn">
-                        <span class="glyphicon glyphicon-repeat"></span>
+                        <span class="bi bi-arrow-repeat"></span>
                     </button>
                 </form>
                 {% endif %}
@@ -95,13 +95,13 @@
             <td align="center" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Lijn niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Lijn niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
@@ -109,7 +109,7 @@
                     <form method="post" action="{% url 'change_redo' msg.id %}">
                         {% csrf_token %}
                         <button class="btn">
-                            <span class="glyphicon glyphicon-repeat"></span>
+                            <span class="bi bi-arrow-repeat"></span>
                         </button>
                     </form>
                 {% endif %}
@@ -119,13 +119,13 @@
             <td align="center" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Vervoerder niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Vervoerder niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
@@ -133,7 +133,7 @@
                     <form method="post" action="{% url 'change_redo' msg.id %}">
                         {% csrf_token %}
                         <button class="btn">
-                            <span class="glyphicon glyphicon-repeat"></span>
+                            <span class="bi bi-arrow-repeat"></span>
                         </button>
                     </form>
                 {% endif %}
@@ -146,15 +146,15 @@
   </table>
 
   <h2>Verlopen Aanpassingen</h2>
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr id="highlight">
         <th class="col-sm-2">{% trans "Ritdatum" %}</th>
         <th class="col-sm-2">{% trans "Begintijd" %}</th>
         <th class="col-sm-2">{% trans "Eindtijd" %}</th>
         <th class="col-sm-2">{% trans "Lijn" %}</th>
         <th class="col-sm-5">{% trans "Rit" %}</th>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="glyphicon glyphicon-scissors" title="Rit ingekort"></span></td>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="glyphicon glyphicon-ban-circle" title="Niet gevolgd"></span></td>
+        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-scissors" title="Rit ingekort"></span></td>
+        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-slash-circle" title="Niet gevolgd"></span></td>
         <th class="col-sm-3">&nbsp;</th>
   </tr>
   {% for msg in archive_list %}
@@ -178,13 +178,13 @@
             <td style="vertical-align:middle; align:center;" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Rit niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Rit niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center">
@@ -192,7 +192,7 @@
                 <form method="post" action="{% url 'change_redo' msg.id %}">
                     {% csrf_token %}
                     <button class="btn">
-                        <span class="glyphicon glyphicon-repeat"></span>
+                        <span class="bi bi-arrow-repeat"></span>
                     </button>
                 </form>
                 {% endif %}
@@ -202,13 +202,13 @@
             <td align="center" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Lijn niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Lijn niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
@@ -216,7 +216,7 @@
                     <form method="post" action="{% url 'change_redo' msg.id %}">
                         {% csrf_token %}
                         <button class="btn">
-                            <span class="glyphicon glyphicon-repeat"></span>
+                            <span class="bi bi-arrow-repeat"></span>
                         </button>
                     </form>
                 {% endif %}
@@ -226,13 +226,13 @@
             <td align="center" id="halte-count">
                 {% if msg.shorten_details.all %}
                 <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-title="{% trans 'Vervallen haltes bij inkorting' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
                         {{ msg.shorten_details.all | length }}</a>
                 {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
             {% if msg.monitoring_error %}
-                <span class="glyphicon glyphicon-ban-circle" title="Vervoerder niet gevolgd"></span>
+                <span class="bi bi-slash-circle" title="Vervoerder niet gevolgd"></span>
             {% endif %}
             </td>
             <td align="center" style="vertical-align:middle;">
@@ -240,7 +240,7 @@
                     <form method="post" action="{% url 'change_redo' msg.id %}">
                         {% csrf_token %}
                         <button class="btn">
-                            <span class="glyphicon glyphicon-repeat"></span>
+                            <span class="bi bi-arrow-repeat"></span>
                         </button>
                     </form>
                 {% endif %}
@@ -255,5 +255,5 @@
 {% endblock %}
 
 {% block js_init %}
-    $('.shorten_halte-count').popover({trigger : 'hover'});
+    initPopovers('.shorten_halte-count', {trigger: 'hover'});
 {% endblock %}

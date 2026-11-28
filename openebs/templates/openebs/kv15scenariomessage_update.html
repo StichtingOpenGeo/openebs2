@@ -11,12 +11,12 @@
         <h2>Bericht</h2>
         <form method="post" class="form" action="{% url 'scenario_msg_edit' scenario.pk object.pk %}">
             <div class="control-group">
-                <div class="custom-control custom-checkbox mb-3">
+                <div class="form-check mb-3">
                     <strong>Haltes</strong>
-                    <input class="pull-right" id="lijngebonden" type="checkbox" data-toggle="toggle" checked="checked" onclick="lineRelated()">
-                    <label class="custom-control-label pull-right" for="lijngebonden">Lijngebonden</label>
+                    <input class="float-end" id="lijngebonden" type="checkbox" data-bs-toggle="toggle" checked="checked" onclick="lineRelated()">
+                    <label class="form-check-label float-end" for="lijngebonden">Lijngebonden</label>
                 </div>
-                <p class="form-control-static" id="halte-list">
+                <p class="form-control-plaintext" id="halte-list">
                     <em class="help hidden">{% trans "Klik haltenamen om een selectie te maken" %}</em>
                 </p><br />
                 <input type="hidden" id="lines" name="lines" />
@@ -27,7 +27,7 @@
             {% csrf_token %}
             {% crispy form form.helper %}
             <br />
-            <div class="form-group">
+            <div class="mb-3">
                     <button type="submit" class="btn btn-primary">{% trans "Opslaan" %}</button>
             </div>
         </form>
@@ -38,10 +38,10 @@
 
 {% block extra_js %}
     <script src="{% static 'js/add_msg.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/core.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/widget.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/mouse.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/selectable.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
 {% endblock %}
 {% block js_init %}
     {% include "openebs/snippet_halte-picker-js.html" %}

@@ -6,22 +6,22 @@
 {% block content %}
 
   <h1>{% trans "Bewerk scenario" %} </h1>
-  <form method="post" class="form form-horizontal" action="{% url 'scenario_edit' object.pk %}">
+  <form method="post" class="form" action="{% url 'scenario_edit' object.pk %}">
     {% csrf_token %}
     {% crispy form %}
-    <div class="form-group">
-        <div class="col-lg-offset-2 col-lg-10">
+    <div class="row mb-3">
+        <div class="offset-lg-2 col-lg-10">
             <button type="submit" class="btn btn-primary">{% trans "Opslaan" %}</button>
         </div>
     </div>
   </form>
 
   <h2>{% trans "Berichten" %}
-      <a class="btn btn-success pull-right" href="{% url 'scenario_msg_add' object.pk %}">
-        <span class="glyphicon glyphicon-plus-sign"></span> {% trans "Nieuw bericht" %}
+      <a class="btn btn-success float-end" href="{% url 'scenario_msg_add' object.pk %}">
+        <span class="bi bi-plus-circle-fill"></span> {% trans "Nieuw bericht" %}
       </a>
   </h2>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-striped table-sm">
   <tr>
         <th class="col-lg-7">{% trans "Bericht" %}</th>
         <th class="col-lg-1">{% trans "Haltes" %}</th>
@@ -34,7 +34,7 @@
         <td class="text-center">
             {% if msg.stops.count > 0 %}
             <a class="halte-count btn btn-link" href="{% url 'scenario_msg_view' msg.scenario.pk msg.pk %}"
-               {% if not view_all and not edit_all %} data-title="{% trans 'Haltes bij bericht' %}" data-html="true" data-content="{% include 'openebs/snippet_scenario-halte-list.html' %}"{% endif %} %}>
+               {% if not view_all and not edit_all %} data-bs-title="{% trans 'Haltes bij bericht' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_scenario-halte-list.html' %}"{% endif %} %}>
                 {{ msg.stops.count }}</a>
             {% else %}
                 0
@@ -44,12 +44,12 @@
         <td>
             <form method="post" action="{% url 'scenario_msg_delete' msg.scenario.pk msg.pk %}">
                 {% csrf_token %}
-                <button class="btn btn-danger pull-right">
-                    <span class="glyphicon glyphicon-trash"></span>
+                <button class="btn btn-danger float-end">
+                    <span class="bi bi-trash"></span>
                 </button>
             </form>
-            <a href="{% url 'scenario_msg_edit' object.id msg.id %}" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-edit"></span> {% trans "Bewerk" %}&nbsp;
+            <a href="{% url 'scenario_msg_edit' object.id msg.id %}" class="btn btn-link float-end">
+                <span class="bi bi-pencil-square"></span> {% trans "Bewerk" %}&nbsp;
             </a>
         </td>
     </tr>
@@ -61,5 +61,5 @@
  {% endblock %}
 
  {% block js_init %}
-    $('.halte-count').popover({ trigger: 'hover' });
+    initPopovers('.halte-count', {trigger: 'hover'});
 {% endblock %}

@@ -112,7 +112,7 @@ class Kv15StopMessageForm(forms.ModelForm):
         self.helper = FormHelper()
         self.helper.form_tag = False
         self.helper.layout = Layout(
-            Div(HTML('<span class="charcount badge badge-success pull-right">0</span>'),
+            Div(HTML('<span class="charcount badge badge-success float-end">0</span>'),
                 Field('messagecontent'), css_class='countwrapper'),
             'messagestarttime',
             'messageendtime',
@@ -234,7 +234,7 @@ class Kv15ScenarioMessageForm(forms.ModelForm):
         self.helper.form_tag = False
         self.helper.layout = Layout(
             'scenario',
-            Div(HTML('<span class="charcount badge badge-success pull-right">0</span>'),
+            Div(HTML('<span class="charcount badge badge-success float-end">0</span>'),
                 Field('messagecontent'), css_class='countwrapper'),
             Accordion(
                 AccordionGroup(_('Bericht instellingen'),

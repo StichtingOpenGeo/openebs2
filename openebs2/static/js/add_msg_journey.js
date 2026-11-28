@@ -64,7 +64,7 @@ function showTrips(event) {
     }
     $("#rows tr.success").removeClass('success');
     $(".suc-icon").remove();
-    $(this).children('td').eq(1).append('<span class="suc-icon pull-right glyphicon glyphicon-arrow-right"></span>');
+    $(this).children('td').eq(1).append('<span class="suc-icon float-end bi bi-arrow-right"></span>');
     activeLine = $(this).attr('id').substring(1);
 
     showTripsOnChange();
@@ -103,8 +103,8 @@ function selectTrip(event, ui) {
         $('#rit-list .help').hide();
         $(ui.selected).addClass('success');
         var label = $(ui.selected).find("strong").text();
-        var dellink = '<span class="trip-remove glyphicon glyphicon-remove"></span>';
-        $('#rit-list').append('<span id="st'+ritnr+'" class="pull-left trip-selection label label-danger">'+label+' '+dellink+'</span>');
+        var dellink = '<span class="trip-remove bi bi-x-lg"></span>';
+        $('#rit-list').append('<span id="st'+ritnr+'" class="float-start trip-selection badge text-bg-danger">'+label+' '+dellink+'</span>');
         selectedTrips.push(ritnr);
         writeTripList();
     } else {
@@ -237,20 +237,20 @@ function renderTripCell(trip) {
     out += "&nbsp;<small>Vertrek "+convertSecondsToTime(trip.departuretime)+"</small>";
     if (currentTripMeasures.length > 0) {
         if (currentTripMeasures.filter(l =>l.id === null).length > 0) {
-            out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Vervoerder is opgeheven"></span>'
+            out += '<span class="bi bi-exclamation-triangle float-end" title="Vervoerder is opgeheven"></span>'
         } else if (currentTripMeasures.filter(l => l.id == activeLine).length > 0) {
-        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Lijn is opgeheven"></span>'
+        out += '<span class="bi bi-exclamation-triangle float-end" title="Lijn is opgeheven"></span>'
         }
     } else if ($.inArray(trip.id, activeJourneys) != -1) {
-        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Rit is opgeheven"></span>'
+        out += '<span class="bi bi-exclamation-triangle float-end" title="Rit is opgeheven"></span>'
     } else if (notMonitoredTripMeasures.length > 0) {
         if (notMonitoredTripMeasures.filter(l=> l.id === null).length > 0) {
-        out += '<span class="glyphicon glyphicon-ban-circle pull-right" title="Vervoerder wordt niet gevolgd"></span>'
+        out += '<span class="bi bi-slash-circle float-end" title="Vervoerder wordt niet gevolgd"></span>'
         } else if (notMonitoredTripMeasures.filter(l=> l.id == activeLine).length > 0) {
-        out += '<span class="glyphicon glyphicon-ban-circle pull-right" title="Lijn wordt niet gevolgd"></span>'
+        out += '<span class="bi bi-slash-circle float-end" title="Lijn wordt niet gevolgd"></span>'
         }
     } else if ($.inArray(trip.id, notmonitoredJourneys) != -1) {
-        out += '<span class="glyphicon glyphicon-ban-circle pull-right" title="Rit wordt niet gevolgd"></span>'
+        out += '<span class="bi bi-slash-circle float-end" title="Rit wordt niet gevolgd"></span>'
     }
     out += "</td>";
     return out;
@@ -348,8 +348,8 @@ function selectAllTrips() {
         $('#div_id_endtime_part').removeClass('hidden');
     }
     var ritnr = $("#all_journeys").text();
-    var dellink = '<span class="trip-remove glyphicon glyphicon-remove"></span>';
-    $('#rit-list').append('<span id="st'+ritnr+'" class="pull-left trip-selection label label-danger">'+ritnr+' '+dellink+'</span>');
+    var dellink = '<span class="trip-remove bi bi-x-lg"></span>';
+    $('#rit-list').append('<span id="st'+ritnr+'" class="float-start trip-selection badge text-bg-danger">'+ritnr+' '+dellink+'</span>');
     selectedTrips.push(ritnr);
 
     if ($.inArray(activeLine, selectedLines) == -1) {
@@ -363,8 +363,8 @@ function selectAllTrips() {
             label += ')';
         }
         var lijn = $('#rows tr.success').find("small").text();
-        var dellink_line = '<span class="line-remove glyphicon glyphicon-remove"></span>';
-        $('#lijn-list').append('<span id="st'+lijn+'" class="pull-left line-selection label label-danger">'+label+' '+dellink_line+'</span>');
+        var dellink_line = '<span class="line-remove bi bi-x-lg"></span>';
+        $('#lijn-list').append('<span id="st'+lijn+'" class="float-start line-selection badge text-bg-danger">'+label+' '+dellink_line+'</span>');
         lijnList.push(lijn);
         writeLineList();
     }
@@ -495,8 +495,8 @@ function selectAllLines() {
     $(".suc-icon").remove();
 
     var lijn = $("#all_lines").text();
-    var dellink = '<span class="line-remove glyphicon glyphicon-remove"></span>';
-    $('#lijn-list').append('<span id="st'+lijn+'" class="pull-left line-selection label label-danger">'+lijn+' '+dellink+'</span>');
+    var dellink = '<span class="line-remove bi bi-x-lg"></span>';
+    $('#lijn-list').append('<span id="st'+lijn+'" class="float-start line-selection badge text-bg-danger">'+lijn+' '+dellink+'</span>');
     selectedLines.push(lijn);
     lijnList.push(lijn);
     $('#lines').val('Hele vervoerder');
