@@ -2,12 +2,12 @@
     <DELETEMESSAGE>
         <dataownercode>HTM</dataownercode>
         <messagecodedate>2013-11-16</messagecodedate>
-        <messagecodenumber>5012</messagecodenumber>
+        <messagecodenumber>50012</messagecodenumber>
     </DELETEMESSAGE>
     <STOPMESSAGE>
         <dataownercode>HTM</dataownercode>
         <messagecodedate>2013-11-16</messagecodedate>
-        <messagecodenumber>5013</messagecodenumber>
+        <messagecodenumber>50013</messagecodenumber>
         <userstopcodes>
                 <userstopcode>100</userstopcode>
         </userstopcodes>

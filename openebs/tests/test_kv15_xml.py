@@ -88,7 +88,7 @@ class TestKv15MessageXmlModel(XmlTest):
     def test_output_update(self):
         m1 = Kv15Stopmessage(dataownercode='HTM', user=self.user)
         m1.messagecodedate = datetime.strptime("2013-11-16", "%Y-%m-%d").date()
-        m1.messagecodenumber = 5012
+        m1.messagecodenumber = 50012
         start = make_aware(datetime.strptime("2013-11-16T14:09:35.161617", "%Y-%m-%dT%H:%M:%S.%f"), get_default_timezone())
         end = make_aware(datetime.strptime("2013-11-17T03:00:00", "%Y-%m-%dT%H:%M:%S"), get_default_timezone())
         m1.messagestarttime = start
