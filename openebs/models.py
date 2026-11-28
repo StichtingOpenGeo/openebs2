@@ -231,18 +231,18 @@ class Kv15Stopmessage(models.Model):
         return self.kv15messagestop_set.distinct('stop__name').order_by('stop__name')[0:number]
 
     # TODO: Move to config
-    operators_with_other_systems = ["HTM", "KEOLIS", "SYNTUS", "EBS", "RET"]
+    operators_with_other_systems = ["HTM", "KEOLIS", "SYNTUS", "EBS", "RET", "CXX"]
 
     def get_latest_number(self):
         """ Get the currently highest number and add one if found or start with 1  """
         num = Kv15Stopmessage.objects.filter(dataownercode=self.dataownercode,
                                              messagecodedate=self.messagecodedate).aggregate(
             models.Max('messagecodenumber'))
-        if num['messagecodenumber__max'] == 9999:
+        if num['messagecodenumber__max'] == 99999:
             raise IntegrityError(gettext("Teveel berichten vestuurd - probeer het morgen weer"))
         result = num['messagecodenumber__max'] + 1 if num['messagecodenumber__max'] else 1
-        if self.dataownercode in self.operators_with_other_systems and result < 5000:
-            result = 5000
+        if self.dataownercode in self.operators_with_other_systems and result < 50000:
+            result = 50000
         return result
 
     def get_message_duration(self):
