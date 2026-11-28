@@ -91,7 +91,7 @@ class TestSiriSxKv15(TestCase):
         """ An update is a delete of the old and a new message in one push """
         situations = convert('KV15messages', get_fixture('update.xml'))
         self.assertEqual(['closed', 'open'], [values(s, 's:Progress')[0] for s in situations])
-        self.assertEqual(['KV15:HTM:2013-11-16:5012', 'KV15:HTM:2013-11-16:5013'],
+        self.assertEqual(['KV15:HTM:2013-11-16:50012', 'KV15:HTM:2013-11-16:50013'],
                          [values(s, 's:SituationNumber')[0] for s in situations])
 
     def test_lines(self):
