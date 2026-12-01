@@ -8,9 +8,9 @@
   {% if view_all %}
       <div class="row">
           <h1 class="col-md-8">{% trans "Alle berichten" %}</h1>
-          <form class="form-horizontal" method="get" id="filter" role="form" style="vertical-align: middle;">
-              <div class="form-group">
-                  <label for="filter" class="control-label col-md-1">{% trans "Filter" %}</label>
+          <form class="form" method="get" id="filter" role="form" style="vertical-align: middle;">
+              <div class="row mb-3">
+                  <label for="filter" class="col-form-label col-md-1">{% trans "Filter" %}</label>
                   <div class="col-md-2">
                       <select id="filter-select" name="filter" class="form-control">
                           <option value="{% url 'msg_index' %}?all=true"><em>{% trans "Geen" %}</em></option>
@@ -28,20 +28,20 @@
 
   <a name="active"></a>
   <h2>{% trans "Actieve berichten" %}
-      <a href="#deleted" class="title_link_small"><i class="glyphicon glyphicon-trash"></i> {% trans "Ga naar verlopen berichten" %}</a>
+      <a href="#deleted" class="title_link_small"><i class="bi bi-trash"></i> {% trans "Ga naar verlopen berichten" %}</a>
       {% if perms.openebs.add_messages and not view_all and not edit_all %}
-      <div class="btn-group pull-right">
+      <div class="btn-group float-end">
           <a class="btn btn-success" href="{% url 'msg_add' %}">
-            <span class="glyphicon glyphicon-plus-sign"></span> {% trans "Nieuw bericht" %}
+            <span class="bi bi-plus-circle-fill"></span> {% trans "Nieuw bericht" %}
           </a>
           <a class="btn btn-primary" href="{% url 'msg_import' %}">
-            <span class="glyphicon glyphicon-plus-sign"></span> {% trans "Importeer bericht" %}
+            <span class="bi bi-plus-circle-fill"></span> {% trans "Importeer bericht" %}
           </a>
       </div>
       {% endif %}
   </h2>
 
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr>
         {% if view_all %}
             <th>{% trans "Vervoerder"%}</th>
@@ -62,14 +62,14 @@
         <td>{{ msg.messagecodenumber }}
             {% include "openebs/snippet_message-external.html" with msg=msg only %}
             {% if msg.is_future %}
-                <i class="glyphicon glyphicon-time" title="{% trans 'Toekomstig bericht' %}"></i>
+                <i class="bi bi-clock" title="{% trans 'Toekomstig bericht' %}"></i>
             {% endif %}
         </td>
         <td>{{ msg.messagestarttime|date:"d-m-Y" }}</td>
         <td>{{ msg.messagecontent|default_if_none:"[geen tekst of overschrijf bericht]" }} {% include "openebs/snippet_status.html" with status=msg.status only %}</td>
         <td class="text-center">
             <a class="halte-count btn btn-link" href="{% url 'msg_view' msg.id %}"
-               {% if not view_all and not edit_all %} data-title="{% trans 'Haltes bij bericht' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list.html' %}"{% endif %} %}>
+               {% if not view_all and not edit_all %} data-bs-title="{% trans 'Haltes bij bericht' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list.html' %}"{% endif %} %}>
                 {{ msg.stops__count }}
             </a>
         </td>
@@ -79,22 +79,22 @@
             {% if not view_all or edit_all %}
                 <form method="post" action="{% url 'msg_delete' msg.id %}">
                     {% csrf_token %}
-                    <button class="btn btn-danger pull-right">
-                        <span class="glyphicon glyphicon-trash"></span>
+                    <button class="btn btn-danger float-end">
+                        <span class="bi bi-trash"></span>
                     </button>
                 </form>
             {% endif %}
             {% if edit_all %}
-                <form method="post" class="pull-right" action="{% url 'msg_resend' msg.id %}">
+                <form method="post" class="float-end" action="{% url 'msg_resend' msg.id %}">
                     {% csrf_token %}
                     <button class="btn btn-warning" style="margin-right: 4px;">
-                        <span class="glyphicon glyphicon-refresh"></span>
+                        <span class="bi bi-arrow-clockwise"></span>
                     </button>
                 </form>
             {% endif %}
             {% if not view_all or edit_all %}
-                <a href="{% url 'msg_edit' msg.pk %}" class="btn btn-link pull-right">
-                    <span class="glyphicon glyphicon-edit"></span> {% trans "Bewerk" %}&nbsp;
+                <a href="{% url 'msg_edit' msg.pk %}" class="btn btn-link float-end">
+                    <span class="bi bi-pencil-square"></span> {% trans "Bewerk" %}&nbsp;
                 </a>
             {% endif %}
 
@@ -104,14 +104,14 @@
       <tr><td {% if view_all %}colspan="8"{% else %}colspan="7"{% endif %} class="text-center"><em>{% trans "Geen berichten gevonden" %}</em></td></tr>
   {% endfor %}
   </table>
-    <p><small><i class="glyphicon glyphicon-time"></i> + geel: {% trans "toekomstig bericht" %}</small></p><br />
+    <p><small><i class="bi bi-clock"></i> + geel: {% trans "toekomstig bericht" %}</small></p><br />
 
 
   <a name="deleted"></a>
   <h2>Verlopen berichten <small>(laatste 50)</small>
-      <a href="#active" class="title_link_small"><i class="glyphicon glyphicon-calendar"></i> {% trans "Ga naar actieve berichten" %}</a>
+      <a href="#active" class="title_link_small"><i class="bi bi-calendar3"></i> {% trans "Ga naar actieve berichten" %}</a>
   </h2>
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr>
       {% if view_all %}
           <th>{% trans "Vervoerder"%}</th>
@@ -129,12 +129,12 @@
         {% endif %}
         <td>{{ msg.messagecodenumber }}
             {% include "openebs/snippet_message-external.html" with msg=msg only %}
-            {% if msg.isdeleted %}<i class="glyphicon glyphicon-trash" title="{% trans "Verwijderd bericht" %}"></i>{% endif %}
+            {% if msg.isdeleted %}<i class="bi bi-trash" title="{% trans "Verwijderd bericht" %}"></i>{% endif %}
         </td>
         <td>{{ msg.messagecontent|default:"<em>[geen tekst of overschrijf bericht]</em>"|default_if_none:"<em>[geen of overschrijf bericht]</em>" }} {% include "openebs/snippet_status.html" with status=msg.status only %}</td>
         <td class="text-center">
             <a class="halte-count btn btn-link" href="{% url 'msg_view' msg.id %}"
-               {% if not view_all and not edit_all %} data-title="{% trans 'Haltes bij bericht' %}" data-html="true" data-content="{% include 'openebs/snippet_halte-list.html' %}"{% endif %}>
+               {% if not view_all and not edit_all %} data-bs-title="{% trans 'Haltes bij bericht' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list.html' %}"{% endif %}>
                 {{ msg.stops__count }}
             </a>
         </td>
@@ -144,8 +144,8 @@
             {% if edit_all %}
                 <form method="post" action="{% url 'msg_resend' msg.id %}">
                     {% csrf_token %}
-                    <button class="btn btn-warning pull-right">
-                        <span class="glyphicon glyphicon-refresh"></span>
+                    <button class="btn btn-warning float-end">
+                        <span class="bi bi-arrow-clockwise"></span>
                     </button>
                 </form>
             {% endif %}
@@ -155,11 +155,11 @@
       <tr><td colspan="5" class="text-center"><em>{% trans "Geen berichten gevonden" %}</em></td></tr>
   {% endfor %}
   </table>
-  <p><small><i class="glyphicon glyphicon-trash"></i> + rood: {% trans "verwijderd bericht" %}</small></p>
+  <p><small><i class="bi bi-trash"></i> + rood: {% trans "verwijderd bericht" %}</small></p>
 {% endblock %}
 
 {% block js_init %}
-    $('.halte-count').popover({trigger : 'hover'});
+    initPopovers('.halte-count', {trigger: 'hover'});
     $('#filter-select').on('change', function(event) {
         window.location.href = $('#filter-select').val();
     });

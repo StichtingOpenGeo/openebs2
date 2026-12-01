@@ -7,12 +7,12 @@
 
   <h1>{% trans "Scenario's" %}
       {% if perms.openebs.add_scenario %}
-      <a class="btn btn-success pull-right" href="{% url 'scenario_add' %}">
-        <span class="glyphicon glyphicon-plus-sign"></span> {% trans "Nieuw scenario" %}
+      <a class="btn btn-success float-end" href="{% url 'scenario_add' %}">
+        <span class="bi bi-plus-circle-fill"></span> {% trans "Nieuw scenario" %}
       </a>
       {% endif %}
   </h1>
-  <table class="table table-bordered table-condensed">
+  <table class="table table-bordered table-sm">
   <tr>
         <th class="col-lg-1">{% trans "Naam"%}</th>
         <th class="col-lg-4">{% trans "Omschrijving" %}</th>
@@ -26,24 +26,24 @@
         <td class="text-center">
             {{ scenario.messages__count }}
         </td>
-        <td class="text-right">
+        <td class="text-end">
             <form method="get" action="/scenario/{{ scenario.pk }}/verwijderen">
                 {% csrf_token %}
-                <button class="btn btn-link pull-right">
-                    <span class="glyphicon glyphicon-trash"></span> {% trans "Verwijder" %}
+                <button class="btn btn-link float-end">
+                    <span class="bi bi-trash"></span> {% trans "Verwijder" %}
                 </button>
             </form>
-            <a href="/scenario/{{ scenario.pk }}/dupliceer" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-duplicate"></span> {% trans "Dupliceer" %}
+            <a href="/scenario/{{ scenario.pk }}/dupliceer" class="btn btn-link float-end">
+                <span class="bi bi-copy"></span> {% trans "Dupliceer" %}
             </a>
-            <a href="/scenario/{{ scenario.pk }}/bewerk" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-edit"></span> {% trans "Bewerk" %}&nbsp;
+            <a href="/scenario/{{ scenario.pk }}/bewerk" class="btn btn-link float-end">
+                <span class="bi bi-pencil-square"></span> {% trans "Bewerk" %}&nbsp;
             </a>
-            <a href="/scenario/{{ scenario.pk }}/bericht/nieuw" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-plus"></span> {% trans "Bericht toevoegen" %}&nbsp;
+            <a href="/scenario/{{ scenario.pk }}/bericht/nieuw" class="btn btn-link float-end">
+                <span class="bi bi-plus-lg"></span> {% trans "Bericht toevoegen" %}&nbsp;
             </a>
-            <a href="/scenario/{{ scenario.pk }}/inplannen" class="btn btn-link pull-right">
-                <span class="glyphicon glyphicon-play"></span> {% trans "Inplannen" %}&nbsp;
+            <a href="/scenario/{{ scenario.pk }}/inplannen" class="btn btn-link float-end">
+                <span class="bi bi-play-fill"></span> {% trans "Inplannen" %}&nbsp;
             </a>
         </td>
     </tr>

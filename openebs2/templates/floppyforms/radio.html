@@ -1,5 +1,6 @@
-<div class="btn-group" data-toggle="buttons">
+<div class="btn-group flex-wrap" role="group">
 {% for group_name, choices in optgroups %}{% for choice in choices %}
-	<label class-toggle="btn-primary" class="btn btn-default{% if choice.0 in value %} active{% endif %}" for="{{ attrs.id }}_{{ forloop.counter }}"><input type="radio" id="{{ attrs.id }}_{{ forloop.counter }}" value="{{ choice.0 }}" name="{{ name }}"{% if required %} required{% endif %}{% if choice.0 in value %} checked{% endif %}> {{ choice.1 }}</label>
+	<input type="radio" class="btn-check" autocomplete="off" id="{{ attrs.id }}_{{ forloop.counter }}" value="{{ choice.0 }}" name="{{ name }}"{% if required %} required{% endif %}{% if choice.0 in value %} checked{% endif %}>
+	<label class="btn btn-outline-primary" for="{{ attrs.id }}_{{ forloop.counter }}">{{ choice.1 }}</label>
 {% endfor %}{% endfor %}
 </div>

@@ -181,14 +181,14 @@ function renderTripCell(trip) {
 
     if (currentTripMeasures.length > 0) {
         if (currentTripMeasures.filter(l =>l.id === null).length > 0) {
-            out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Vervoerder is opgeheven"></span>';
+            out += '<span class="bi bi-exclamation-triangle float-end" title="Vervoerder is opgeheven"></span>';
         } else if (currentTripMeasures.filter(l => l.id == activeLine).length > 0) {
-        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Lijn is opgeheven"></span>';
+        out += '<span class="bi bi-exclamation-triangle float-end" title="Lijn is opgeheven"></span>';
         }
     } else if ($.inArray(trip.id, cancelledJourneys) != -1) {
-        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Rit is opgeheven"></span>';
+        out += '<span class="bi bi-exclamation-triangle float-end" title="Rit is opgeheven"></span>';
     } else if ($.inArray(trip.id, shortenedJourneys) != -1) {
-        out += '<span class="glyphicon glyphicon-scissors pull-right" title="Rit is al ingekort"></span>';
+        out += '<span class="bi bi-scissors float-end" title="Rit is al ingekort"></span>';
     }
     out += "</td>";
     return out
@@ -291,7 +291,7 @@ function showTrips(event) {
     $("#rows2 tr.success").removeClass('success');
     $(".suc-icon").remove();
 
-    $(this).children('td').eq(1).append('<span class="suc-icon pull-right glyphicon glyphicon-arrow-right"></span>');
+    $(this).children('td').eq(1).append('<span class="suc-icon float-end bi bi-arrow-right"></span>');
     activeLine = $(this).attr('id').substring(1);
 
     showTripsOnChange();
@@ -426,7 +426,7 @@ function renderRow(row) {
     if (row.left != null) {
         var id = 's'+row.left.id+'l';
         if ($.inArray('s'+row.left.id+'-'+currentLine, selectedStops) != -1) {
-            out += '<td class="stop stop-left success" id="'+id+'">'+row.left.name+'<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;';
+            out += '<td class="stop stop-left success" id="'+id+'">'+row.left.name+'<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;';
         } else {
             out += '<td class="stop stop-left" id="'+id+'">'+row.left.name;
             out += '</td>';
@@ -444,7 +444,7 @@ function renderRow(row) {
     if (row.right != null) {
         var id = 's'+row.right.id+'r';
         if ($.inArray('s'+row.right.id+'-'+currentLine, selectedStops) != -1) {
-            out += '<td class="stop stop-right success" id="'+id+'">'+row.right.name+'<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;</td>';
+            out += '<td class="stop stop-right success" id="'+id+'">'+row.right.name+'<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;</td>';
         } else {
             out += '<td class="stop stop-right" id="'+id+'">'+row.right.name;
             out += '</td>';
@@ -491,15 +491,15 @@ function doSelectStop(obj) {
     var index = $.inArray(id+'-'+currentLine, selectedStops);
     if (index == -1) {
         $("#"+id+"l, #"+id+"r").addClass('success');
-        $("#"+id+"l, #"+id+"r").append('<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;');
+        $("#"+id+"l, #"+id+"r").append('<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;');
         selectedStops.push(id+"-"+currentLine);
         if ($(obj).hasClass('stop-left')) {
             direction = "heen";
         } else {
             direction = "trg";
         }
-        var delLink = '<span class="stop-remove glyphicon glyphicon-remove"></span>';
-        $("#halte-list").append('<span class="stop-selection pull-left label label-primary" id="s'+id+'-'+currentLine+'">'+'Lijn ' +currentLine+': '+$(obj).text()+'('+direction+') '+delLink+ '</span>');
+        var delLink = '<span class="stop-remove bi bi-x-lg"></span>';
+        $("#halte-list").append('<span class="stop-selection float-start badge text-bg-primary" id="s'+id+'-'+currentLine+'">'+'Lijn ' +currentLine+': '+$(obj).text()+'('+direction+') '+delLink+ '</span>');
         stopDict(id.substring(1), currentLine);
         return true;
     } else {
@@ -527,10 +527,10 @@ function writeSelectedJourneys() {
     }
 
     var new_ritnr = null;
-    var dellink = '<span class="trip-remove glyphicon glyphicon-remove"></span>';
+    var dellink = '<span class="trip-remove bi bi-x-lg"></span>';
     if ($.inArray('Alle ritten', currentTripLabels) != -1) {
         new_ritnr = 'Alle ritten';
-        $('#rit-list').append('<span id="st'+new_ritnr+'" class="pull-left trip-selection label label-danger">'+new_ritnr+' '+dellink+'</span>');
+        $('#rit-list').append('<span id="st'+new_ritnr+'" class="float-start trip-selection badge text-bg-danger">'+new_ritnr+' '+dellink+'</span>');
 //        $.each(currentTrips, function(i, trip) {
         selectedTrips.push('Alle ritten');
 //        });
@@ -543,7 +543,7 @@ function writeSelectedJourneys() {
     } else {
         $.each(currentTripLabels, function(i, label) {
             new_ritnr = currentTrips[i];
-            $('#rit-list').append('<span id="st'+new_ritnr+'" class="pull-left trip-selection label label-danger">'+label+' '+dellink+'</span>');
+            $('#rit-list').append('<span id="st'+new_ritnr+'" class="float-start trip-selection badge text-bg-danger">'+label+' '+dellink+'</span>');
             selectedTrips.push(new_ritnr);
         });
     }
@@ -563,8 +563,8 @@ function writeSelectedLines() {
             label += currentLine;
             label += ')';
         }
-        var dellink_line = '<span class="line-remove glyphicon glyphicon-remove"></span>';
-        $('#lijn-list').append('<span id="st'+currentLine+'" class="pull-left line-selection label label-danger">'+label+' '+dellink_line+'</span>');
+        var dellink_line = '<span class="line-remove bi bi-x-lg"></span>';
+        $('#lijn-list').append('<span id="st'+currentLine+'" class="float-start line-selection badge text-bg-danger">'+label+' '+dellink_line+'</span>');
         lijnList.push(currentLine);
         $('.lijn-overzicht').css("display","block");
     }
@@ -762,7 +762,7 @@ function removeStopsOfLine(lijn) {
     }
     if (lijn === currentLine) {
             $(".stop").removeClass("success");
-            $(".stop span").removeClass("stop-check glyphicon glyphicon-ok-circle pull-right");
+            $(".stop span").removeClass("stop-check bi bi-check-circle float-end");
         }
         removeStopFromDict(stop_id, lijn);
 }
@@ -824,7 +824,7 @@ function clearAllStops() {
     $('#halte-list span').remove();
     $('#halte-list .help').show();
     $(".stop").removeClass("success");
-    $(".stop span").removeClass("stop-check glyphicon glyphicon-ok-circle pull-right");
+    $(".stop span").removeClass("stop-check bi bi-check-circle float-end");
     stopSelectionOfLine = {};
     writeOutputAsString(stopSelectionOfLine);
 }
@@ -1039,7 +1039,7 @@ function getLinesOfStop(event) {
     $("#rows2 .line, .suc-icon").remove();
     $("#haltes-original .stopRow").remove();
     $("#stop_rows tr.success").removeClass('success');
-    $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon pull-right glyphicon glyphicon-arrow-right"></span>');
+    $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon float-end bi bi-arrow-right"></span>');
     $.ajax('/stop/'+$(event.currentTarget).attr('id').substring(2)+'/lines', {
         success : function(data, status, item){
             writeList(data, status, 1);

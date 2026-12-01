@@ -18,12 +18,12 @@
             <div class="control-group">
                 <div class = "lijn-overzicht" style="display: none;">
                     <label>{% trans "Lijn(en)" %}</label>
-                    <p class="form-control-static" id="lijn-list" >
+                    <p class="form-control-plaintext" id="lijn-list" >
                     {% if form.instance.line %}
-                        <span class="label label-danger lijn-recover" id="line{{form.instance.line.lineplanningnumber}}">Lijn {{ form.instance.line.publiclinenumber }}</span>
+                        <span class="badge text-bg-danger lijn-recover" id="line{{form.instance.line.lineplanningnumber}}">Lijn {{ form.instance.line.publiclinenumber }}</span>
                     {% elif lijnen %}
                         {% for l in lijnen %}
-                            <span class="label label-danger lijn-preload" id="st{{l.lineplanningnumber}}">{% trans "Lijn" %}{{ l.publiclinenumber }}<span class="lijn-remove glyphicon glyphicon-remove"></span></span>
+                            <span class="badge text-bg-danger lijn-preload" id="st{{l.lineplanningnumber}}">{% trans "Lijn" %}{{ l.publiclinenumber }}<span class="lijn-remove bi bi-x-lg"></span></span>
                         {% endfor %}
                     {% endif %}
                     </p><br />
@@ -31,12 +31,12 @@
 
                 <div class = "rit-overzicht" style="display: block;">
                     <label>{% trans "Rit(ten)" %}</label>
-                    <p class="form-control-static" id="rit-list">
+                    <p class="form-control-plaintext" id="rit-list">
                         {% if form.instance.journey %}
-                            <span class="label label-danger rit-recover" id="l{{form.instance.line.publiclinenumber}}">Rit {{ form.instance.journey.journeynumber }}</span>
+                            <span class="badge text-bg-danger rit-recover" id="l{{form.instance.line.publiclinenumber}}">Rit {{ form.instance.journey.journeynumber }}</span>
                         {% elif journeys %}
                             {% for j in journeys %}
-                                <span class="label label-danger rit-preload" id="st{{j.pk}}">Rit {{ j.journeynumber }} <span class="trip-remove glyphicon glyphicon-remove"></span></span>
+                                <span class="badge text-bg-danger rit-preload" id="st{{j.pk}}">Rit {{ j.journeynumber }} <span class="trip-remove bi bi-x-lg"></span></span>
                             {% endfor %}
                         {% else %}
                             <em class="help">{% trans "Klik een rit om een selectie te maken" %}</em>
@@ -46,12 +46,12 @@
 
                 <div class="halte-overzicht" style="padding-bottom: 1em;">
                     <label>{% trans "Te vervallen halte(s)" %}</label><br />
-                    <p class="form-control-static" id="halte-list">
+                    <p class="form-control-plaintext" id="halte-list">
                         {% if prefilled_stop %}
-                            <span class="stop-selection pull-left label label-primary" id="ss{{ prefilled_stop.dataownercode }}_{{ prefilled_stop.userstopcode }}">{{ prefilled_stop.name }} (?)<span class="stop-remove glyphicon glyphicon-remove"></span></span>
+                            <span class="stop-selection float-start badge text-bg-primary" id="ss{{ prefilled_stop.dataownercode }}_{{ prefilled_stop.userstopcode }}">{{ prefilled_stop.name }} (?)<span class="stop-remove bi bi-x-lg"></span></span>
                         {% elif object.kv17shorten.count > 0 %}
                             {% for halte in object.kv17shorten.all %}
-                                <span class="stop-selection pull-left label label-primary" id="ss{{ halte.stop.dataownercode }}_{{ halte.stop.userstopcode }}">{{ halte.stop.name }} (?)<span class="stop-remove glyphicon glyphicon-remove"></span></span>
+                                <span class="stop-selection float-start badge text-bg-primary" id="ss{{ halte.stop.dataownercode }}_{{ halte.stop.userstopcode }}">{{ halte.stop.name }} (?)<span class="stop-remove bi bi-x-lg"></span></span>
                             {% endfor %}
                         {% else %}
                             <em class="help">{% trans "Klik haltenamen om een selectie te maken" %}</em>
@@ -61,7 +61,7 @@
             </div>
             <div class="clearfix"></div>
             {% crispy form form.helper %}
-            <div class="form-group">
+            <div class="mb-3">
                 <br />
                 <div class="btn-group">
                     <button type="submit" class="btn btn-primary">{% trans "Toevoegen" %}</button>
@@ -75,10 +75,10 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/core.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/widget.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/mouse.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/selectable.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
     <script src="{% static 'js/add_shorten.js' %}"></script>
 {% endblock %}
 {% block js_init %}

@@ -1,77 +1,64 @@
 {% load i18n static %}
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
-    <title> {% trans "OpenEBS" %} | {% block title %} {% endblock %}</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <title>{% trans "OpenEBS" %} | {% block title %} {% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="{% static 'bower_components/bootstrap/dist/css/bootstrap.min.css' %}" media="screen">
-    <link rel="stylesheet" href="{% static 'bower_components/bootstrap/dist/css/bootstrap-theme.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-        <script src="{% static 'bower_components/html5shiv/dist/html5shiv.min.js' %}"></script>
-        <script src="{% static 'bower_components/respond/dest/respond.min.js' %}"></script>
-    <![endif]-->
     {% block extra_css %} {% endblock %}
-    <link href='//fonts.googleapis.com/css?family=Roboto:400,400italic' rel='stylesheet' type='text/css'>
-
 </head>
 <body>
-    <nav class="navbar navbar-default" role="navigation">
-      <!-- Brand and toggle get grouped for better mobile display -->
-      <div class="navbar-header">
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-          <span class="sr-only">Toggle navigation</span>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-semibold" href="/">{% trans "OpenEBS" %}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                aria-controls="main-nav" aria-expanded="false" aria-label="{% trans 'Menu' %}">
+          <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand" href="#">{% trans "OpenEBS" %}</a>
-      </div>
 
-    <div class="collapse navbar-collapse navbar-ex1-collapse">
-        <ul class="nav navbar-nav">
-          {% if perms.openebs.view_messages %}
-          <li id="nav-bericht"><a href="{% url 'msg_index' %}">
-                  <span class="glyphicon glyphicon-inbox"></span> {% trans "Berichten" %}
-              </a></li>
-          <li id="nav-kaart"><a href="{% url 'msg_map' %}">
-                  <span class="glyphicon glyphicon-map-marker"></span>&nbsp;{% trans "Kaart" %}
-              </a></li>
-          {% endif %}
-          {% if perms.openebs.view_scenario %}
-          <li id="nav-scenario"><a href="{% url 'scenario_index' %}">
-                  <span class="glyphicon glyphicon-bookmark"></span>&nbsp;{% trans "Scenario's" %}
-              </a></li>
-          {% endif %}
-          {% if perms.openebs.view_change %}
-          <li id="nav-ritaanpassing"><a href="{% url 'change_index' %}">
-                  <span class="glyphicon glyphicon-road"></span> {% trans "Ritaanpassingen" %}
-              </a></li>
-          {% endif %}
-          {% if perms.ferry.add_ferrykv6messages %}
-          <li id="nav-ferry"><a href="{% url 'ferry_home' %}">
-              <span class="glyphicon glyphicon-tint"></span> {% trans "Veerboot" %}
-          </a></li>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav me-auto">
+            {% if perms.openebs.view_messages %}
+            <li class="nav-item"><a class="nav-link" id="nav-bericht" href="{% url 'msg_index' %}">
+                <i class="bi bi-inbox"></i> {% trans "Berichten" %}</a></li>
+            <li class="nav-item"><a class="nav-link" id="nav-kaart" href="{% url 'msg_map' %}">
+                <i class="bi bi-geo-alt"></i> {% trans "Kaart" %}</a></li>
             {% endif %}
-        </ul>
-        <ul class="nav navbar-nav navbar-right">
-          {% if user.is_superuser %}
-              <li class="dropdown">
-                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="glyphicon glyphicon-cog"></span>&nbsp;{% trans "Extra opties" %}</a>
-                <ul class="dropdown-menu">
-                    <li><a href="#"><span class="glyphicon glyphicon-lock"></span>&nbsp;<strong>{% trans "Wijzig vervoerder" %}:</strong></a></li>
-                    {% for owner in switchable_dataowners %}
-                    <li><a href="{% url 'company_change' %}?company={{ owner.code|urlencode }}">
-                        {% if owner.logo %}<img src="{% static owner.logo %}" class="user-icon"/>{% endif %} {{ owner.name }}
-                    </a></li>
-                    {% endfor %}
-                </ul>
-              </li>
-          {% endif %}
-        <li class="dropdown">
+            {% if perms.openebs.view_scenario %}
+            <li class="nav-item"><a class="nav-link" id="nav-scenario" href="{% url 'scenario_index' %}">
+                <i class="bi bi-bookmark"></i> {% trans "Scenario's" %}</a></li>
+            {% endif %}
+            {% if perms.openebs.view_change %}
+            <li class="nav-item"><a class="nav-link" id="nav-ritaanpassing" href="{% url 'change_index' %}">
+                <i class="bi bi-signpost-split"></i> {% trans "Ritaanpassingen" %}</a></li>
+            {% endif %}
+            {% if perms.ferry.add_ferrykv6messages %}
+            <li class="nav-item"><a class="nav-link" id="nav-ferry" href="{% url 'ferry_home' %}">
+                <i class="bi bi-droplet"></i> {% trans "Veerboot" %}</a></li>
+            {% endif %}
+          </ul>
+          <ul class="navbar-nav">
+            {% if user.is_superuser %}
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-gear"></i> {% trans "Extra opties" %}</a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><h6 class="dropdown-header"><i class="bi bi-lock"></i> {% trans "Wijzig vervoerder" %}</h6></li>
+                {% for owner in switchable_dataowners %}
+                <li><a class="dropdown-item" href="{% url 'company_change' %}?company={{ owner.code|urlencode }}">
+                    {% if owner.logo %}<img src="{% static owner.logo %}" class="user-icon"/>{% endif %} {{ owner.name }}
+                </a></li>
+                {% endfor %}
+              </ul>
+            </li>
+            {% endif %}
             {% if user and not user.is_anonymous %}
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 {% if user.get_full_name %}
                     {{ user.get_full_name }}
                 {% elif user.username %}
@@ -82,39 +69,34 @@
                 {% if user.userprofile.company %}
                     <img src="{% get_static_prefix %}img/logos/{{ user.userprofile.company|lower }}.png" class="user-icon"/>
                 {% endif %}
-                <b class="caret"></b>
-            </a>
-            <ul class="dropdown-menu">
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
                 {% if user.is_staff %}
-                    <li><a href="{% url 'msg_index' %}?all=true" title="Bekijk alle berichten">
-                          <span class="glyphicon glyphicon-th-list"></span>&nbsp;{% trans "Bekijk alle berichten" %}
-                      </a></li>
-                      <li class="divider"></li>
+                <li><a class="dropdown-item" href="{% url 'msg_index' %}?all=true" title="Bekijk alle berichten">
+                    <i class="bi bi-list-ul"></i> {% trans "Bekijk alle berichten" %}</a></li>
+                <li><hr class="dropdown-divider"></li>
                 {% endif %}
                 {% if perms.openebs.edit_filter %}
-                    <li><a href="{% url 'filter_list' %}"><span class="glyphicon glyphicon-search"></span>&nbsp;{% trans "Filters" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'filter_list' %}"><i class="bi bi-search"></i> {% trans "Filters" %}</a></li>
                 {% endif %}
                 {% if user.is_staff %}
-                <li><a href="{% url 'kv1_imports' %}" title="Import status">
-                    <span class="glyphicon glyphicon-calendar"></span>&nbsp;{% trans "Import status" %}
-                </a></li>
-                <li><a href="{% url 'admin:index' %}" target="_new" title="Backoffice">
-                    <span class="glyphicon glyphicon-wrench"></span>&nbsp;{% trans "Backoffice" %}
-                    </a></li>
-                <li class="divider"></li>
-              {%  endif %}
-              {% if not user.socialaccount_set.all.0 %}
-                  <li><a href="{% url 'app_password_change' %}">
-                  <span class="glyphicon glyphicon-user"></span>&nbsp;{% trans "Wachtwoord wijzigen" %}
-              </a></li>
-              {% endif %}
-              <li><a href="{% url 'app_logout' %}">
-                  <span class="glyphicon glyphicon-log-out"></span>&nbsp;{% trans "Uitloggen" %}
-              </a></li>
-            </ul>
+                <li><a class="dropdown-item" href="{% url 'kv1_imports' %}" title="Import status">
+                    <i class="bi bi-calendar3"></i> {% trans "Import status" %}</a></li>
+                <li><a class="dropdown-item" href="{% url 'admin:index' %}" target="_new" title="Backoffice">
+                    <i class="bi bi-wrench"></i> {% trans "Backoffice" %}</a></li>
+                <li><hr class="dropdown-divider"></li>
+                {% endif %}
+                {% if not user.socialaccount_set.all.0 %}
+                <li><a class="dropdown-item" href="{% url 'app_password_change' %}">
+                    <i class="bi bi-person"></i> {% trans "Wachtwoord wijzigen" %}</a></li>
+                {% endif %}
+                <li><a class="dropdown-item" href="{% url 'app_logout' %}">
+                    <i class="bi bi-box-arrow-right"></i> {% trans "Uitloggen" %}</a></li>
+              </ul>
+            </li>
             {% endif %}
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </nav>
     {% block content_full_page %}
@@ -123,14 +105,25 @@
             {% block content %} {% endblock %}
         </div>
     {% endblock %}
-    <script src="{% static 'bower_components/jquery/dist/jquery.min.js' %}"></script>
-    <script src="{% static 'bower_components/bootstrap/dist/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+    <script type="text/javascript">
+        // Stop popovers are rendered as HTML tables; allow those through Bootstrap's sanitizer.
+        (function (allow) {
+            ['table', 'thead', 'tbody', 'tr', 'th', 'td'].forEach(function (tag) { allow[tag] = ['class', 'colspan']; });
+        })(bootstrap.Tooltip.Default.allowList);
+        function initPopovers(selector, options) {
+            document.querySelectorAll(selector).forEach(function (el) {
+                bootstrap.Popover.getOrCreateInstance(el, options || {});
+            });
+        }
+    </script>
     {% block extra_js %} {% endblock %}
     <script type="text/javascript">$(document).ready(load_ebs);
         {% block js %} {% endblock %}
         function load_ebs() {
             {% comment %}This works if URL matches IDs below{% endcomment %}
-            $('#nav-'+location.pathname.split("/")[1]).addClass('active')
+            $('#nav-'+location.pathname.split("/")[1]).addClass('active').attr('aria-current', 'page');
             {% block js_init %} {% endblock %}
         }
     </script>

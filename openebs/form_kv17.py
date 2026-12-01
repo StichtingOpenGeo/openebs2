@@ -752,7 +752,7 @@ class CancelLinesForm(forms.Form):
         self.helper.form_tag = 'journey_redbutton'  # ty: ignore[invalid-assignment]  # Truthy, so crispy renders a <form>; was form_id meant?
         self.helper.layout = Layout(
             Hidden('verify_ok', 'true'),
-            Submit('submit', _("Hef alle ritten op"), css_class="text-center btn-danger btn-tall col-sm-3 pull-right")
+            Submit('submit', _("Hef alle ritten op"), css_class="text-center btn-danger btn-tall col-sm-3 float-end")
         )
 
 

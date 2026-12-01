@@ -116,9 +116,9 @@ function showStopsOnChange() {
                     if (filtered_ids.length > 0) {
                         $.each(filtered_ids, function(idx, item) {
                             if (line_related){
-                                $('[id*='+stop+']').append('<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>');
+                                $('[id*='+stop+']').append('<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>');
                             } else {
-                                $('[id*='+stop+']').append('<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>');
+                                $('[id*='+stop+']').append('<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>');
                             }
                             blockedStops.push(stop);
                         });
@@ -127,7 +127,7 @@ function showStopsOnChange() {
         }
     }
     filterCurrentHalteList();
-    $('.stopRow td.success').append('<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;');
+    $('.stopRow td.success').append('<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;');
 }
 
 function changeCount(event) {
@@ -208,7 +208,7 @@ function showStops(event) {
         }
         $("#"+line_rows+" tr.success").removeClass('success');
         $(".suc-icon").remove();
-        $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon pull-right glyphicon glyphicon-arrow-right"></span>');
+        $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon float-end bi bi-arrow-right"></span>');
         $.ajax('/line/'+$(event.currentTarget).attr('id').substring(1)+'/stops', {
             success : writeLine
         })
@@ -292,7 +292,7 @@ function doSelectStop(obj) {
         var index = $.inArray(currentLine, selectedLines);
         if (index == -1) {
             $("#"+id+"l, #"+id+"r").addClass('success');
-            $("#"+id+"l, #"+id+"r").append('<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;');
+            $("#"+id+"l, #"+id+"r").append('<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;');
             selectedLines.push(currentLine);
             lineSelectionOfStop[id] = selectedLines;
             var i = $.inArray(currentLine, lineSelection);
@@ -340,7 +340,7 @@ function doSelectStop(obj) {
         var selected = selectedStops.filter(halte => halte[0] == obj.id.substring(2));
         if (selected.length == 0) {
             $('#'+obj.id).addClass('success');
-            $('#'+obj.id).children('td').append('<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>');
+            $('#'+obj.id).children('td').append('<span class="stop-check bi bi-check-circle float-end"></span>');
             selectedStops.push([obj.id.substring(2), obj.textContent]);
             return true;
         } else {
@@ -580,22 +580,22 @@ function renderRow(row) {
     out = '<tr class="stopRow">';
     if (row.left != null) {
         if ($.inArray(row.left.id, scenarioStops) != -1) {
-            out += '<td class="warning">'+row.left.name+' <span class="glyphicon glyphicon-warning-sign pull-right" title="Al in scenario opgenomen"></span></td>'
+            out += '<td class="warning">'+row.left.name+' <span class="bi bi-exclamation-triangle float-end" title="Al in scenario opgenomen"></span></td>'
         } else {
             var id = 's'+row.left.id+'l';
             if (lineSelectionOfStop['s'+row.left.id] !== undefined) {
                 stopSelection = lineSelectionOfStop['s'+row.left.id];
             }
             if ($.inArray(currentLine, stopSelection) != -1) {
-                out += '<td class="stop stop-left success" id="'+id+'">'+row.left.name+'<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;'
+                out += '<td class="stop stop-left success" id="'+id+'">'+row.left.name+'<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;'
             } else {
                 out += '<td class="stop stop-left" id="'+id+'">'+row.left.name;
                 var selected = currentStopMeasures.filter(message => message[0] === row.left.id);
                 if (selected.length > 0) {
                     if (line_related) {
-                        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>'
+                        out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>'
                     } else {
-                        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>'
+                        out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>'
                     }
                 }
                 out += '</td>';
@@ -614,22 +614,22 @@ function renderRow(row) {
     if (row.right != null) {
         stopSelection = []
         if ($.inArray(row.right.id, scenarioStops) != -1) {
-            out += '<td class="warning">'+row.right.name+' <span class="glyphicon glyphicon-warning-sign pull-right" title="Al in scenario opgenomen"></span></td>'
+            out += '<td class="warning">'+row.right.name+' <span class="bi bi-exclamation-triangle float-end" title="Al in scenario opgenomen"></span></td>'
         } else {
             var id = 's'+row.right.id+'r';
             if (lineSelectionOfStop['s'+row.right.id] !== undefined) {
                 stopSelection = lineSelectionOfStop['s'+row.right.id];
             }
             if ($.inArray(currentLine, stopSelection) != -1) {
-                out += '<td class="stop stop-right success" id="'+id+'">'+row.right.name+'<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;</td>';
+                out += '<td class="stop stop-right success" id="'+id+'">'+row.right.name+'<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;</td>';
             } else {
                 out += '<td class="stop stop-right" id="'+id+'">'+row.right.name;
                 var selected = currentStopMeasures.filter(message => message[0] === row.right.id);
                 if (selected.length > 0) {
                     if (line_related) {
-                        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>'
+                        out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>'
                     } else {
-                        out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>'
+                        out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>'
                     }
                 }
                 out += '</td>';
@@ -649,12 +649,12 @@ function renderHaltesNew(stop) { //TODO check if still working this way
         stopSelection = lineSelectionOfStop['sl'+stop.id];
     }
     if ($.inArray(currentLine, stopSelection) != -1) {
-        out += '<td class="stop stop-left success" id="'+id+'">'+stop.name+'<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;'
+        out += '<td class="stop stop-left success" id="'+id+'">'+stop.name+'<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;'
     } else {
         out += '<td class="stop stop-left" id="'+id+'">'+stop.name;
         var selected = currentStopMeasures.filter(message => message[0] === stop.id);
         if (selected.length > 0) {
-            out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze begintijd"></span>'
+            out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze begintijd"></span>'
         }
         out += '</td>';
     }
@@ -747,16 +747,16 @@ function writeHaltesWithLine(call) {
         $('#halte-list div').remove();
         $('#lijnfix').remove();
         $('.all_stops').remove();
-        var delLine = '<span class="line-remove glyphicon glyphicon-remove"></span>';
+        var delLine = '<span class="line-remove bi bi-x-lg"></span>';
         $.each(lineSelection, function (index, line) {
-            $("#halte-list").append('<div><p class=lijn'+line+' id=lijn'+line+'><span class="stop-selection pull-left label label-danger">Lijn: '+line+ ' '+delLine+'</span></p><br /></div><div class="clearfix" id="lijnfix"></div>');
+            $("#halte-list").append('<div><p class=lijn'+line+' id=lijn'+line+'><span class="stop-selection float-start badge text-bg-danger">Lijn: '+line+ ' '+delLine+'</span></p><br /></div><div class="clearfix" id="lijnfix"></div>');
         });
-        var delLink = '<span class="stop-remove glyphicon glyphicon-remove"></span>';
+        var delLink = '<span class="stop-remove bi bi-x-lg"></span>';
         $.each(selectedStops, function(i, stop) {
             var halte_id = stop[2];
             var lijn = stop[1];
             var headsign = stop[0];
-            $('.lijn'+lijn).append('<span class="stop-selection pull-left label label-primary" id="s'+halte_id+'-'+lijn+'">'+headsign+delLink+'</span');
+            $('.lijn'+lijn).append('<span class="stop-selection float-start badge text-bg-primary" id="s'+halte_id+'-'+lijn+'">'+headsign+delLink+'</span');
         });
          if (selectedStops.length === 0) {
             $('#halte-list .help').removeClass('hidden');
@@ -787,10 +787,10 @@ function writeHaltesWithoutLine() {
             }
         });
     }
-    var delLink = '<span class="stop-remove glyphicon glyphicon-remove"></span>';
+    var delLink = '<span class="stop-remove bi bi-x-lg"></span>';
     $("#halte-list").append('<div class="all_stops"><p></p></div><div class="clearfix" id="lijnfix"></div>')
     $.each(haltes, function(halte, headsign) {
-        $('#halte-list .all_stops').append('<span class="stop-selection pull-left label label-primary" id="s'+halte+'">'+headsign+delLink+'</span');
+        $('#halte-list .all_stops').append('<span class="stop-selection float-start badge text-bg-primary" id="s'+halte+'">'+headsign+delLink+'</span');
     });
     if (selectedStops.length === 0) {
         $('#halte-list .help').removeClass('hidden');
@@ -881,7 +881,7 @@ function addLinesToStop(data) {
             selectedStops.push([relevant_stop[0], line, relevant_stop[2]]);
             if (line === currentLine) {
                 $("#"+relevant_stop[2]+"l, #"+relevant_stop[2]+"r").addClass('success');
-                $("#"+relevant_stop[2]+"l, #"+relevant_stop[2]+"r").append('<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>&nbsp;');
+                $("#"+relevant_stop[2]+"l, #"+relevant_stop[2]+"r").append('<span class="stop-check bi bi-check-circle float-end"></span>&nbsp;');
             }
             if ($.inArray(line, lineSelectionOfStop["s"+stop]) == -1) {
                 linesOfStop.push(line);
@@ -921,9 +921,9 @@ function filterCurrentHalteList() {
             $('[id^='+stop[2]+']').removeClass('success');
             $('[id^='+stop[2]+'] span').remove();
             if (line_related) {
-                $('[id^='+stop[2]+']').append('<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>');
+                $('[id^='+stop[2]+']').append('<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze lijn en begintijd"></span>');
             } else {
-                $('[id^='+stop[2]+']').append('<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>');
+                $('[id^='+stop[2]+']').append('<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een lijnonafhankelijk bericht voor deze begintijd"></span>');
             }
         } else {
             non_blockedStops.push(stop);
@@ -938,7 +938,7 @@ function getLinesOfStop(event) {
     $("#rows2 .line, .suc-icon").remove();
     $("#haltes-original .stopRow").remove();
     $("#stop_rows tr.success").removeClass('success');
-    $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon pull-right glyphicon glyphicon-arrow-right"></span>');
+    $(event.currentTarget).children('td').eq(1).append('<span class="suc-icon float-end bi bi-arrow-right"></span>');
     $.ajax('/stop/'+$(event.currentTarget).attr('id').substring(2)+'/lines', {
         success : function(data, status, item){
             writeList(data, status, 1);
@@ -1015,12 +1015,12 @@ function writeStopListMiddle(data, status) {
             var row = '';
             out += ""+stop.userstopcode+" "+stop.name+"";
             if ($.inArray(stop.userstopcode, blockedStops) > -1) {
-                out += '<span class="glyphicon glyphicon-warning-sign pull-right" title="Halte heeft al een bericht voor deze begintijd"></span>'
+                out += '<span class="bi bi-exclamation-triangle float-end" title="Halte heeft al een bericht voor deze begintijd"></span>'
             } else if (selectedStops.length > 0) {
                 var stop_id = stop.dataownercode+'_'+stop.userstopcode;
                 var selected = selectedStops.filter(stop => stop[0] == stop_id);
                 if (selected.length > 0) {
-                    out += '<span class="stop-check glyphicon glyphicon-ok-circle pull-right"></span>'
+                    out += '<span class="stop-check bi bi-check-circle float-end"></span>'
                 }
             }
             row = '<tr class="stop" id="sl'+stop.dataownercode+'_'+stop.userstopcode+'"><td>'+out+'</td></tr>';

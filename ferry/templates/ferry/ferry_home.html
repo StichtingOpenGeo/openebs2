@@ -6,7 +6,7 @@
 {% block content %}
     <div ng-app="ferryApp" ng-controller="TripListCtrl as ctrl">
         <h1>Veerboot
-            <select id="selectFerry" class="pull-right" ng-model="ferry" ng-init="ferry = ctrl.restoreFerry()">
+            <select id="selectFerry" class="form-select w-auto float-end" ng-model="ferry" ng-init="ferry = ctrl.restoreFerry()">
                 {% for line in lines %}
                     <option selected value="{{ line.pk }}">{{ line.line.publiclinenumber }} - {{ line.line.headsign }}</option>
                 {% endfor %}
@@ -29,11 +29,11 @@
             {% endverbatim %}
             <div class="col-lg-3">
                 <div class="alert alert-info" ng-if="!selected">{% trans "Kies eerst een rit" %}</div>
-                <div class="panel panel-default clearfix" ng-if="selected && (!selected.status || selected.status < 10) && !selected.cancelled">
-                    <div class="panel-heading">
-                        <h3 class="panel-title"><i class="glyphicon glyphicon-arrow-right"></i>&nbsp;{% trans "Vertrek" %}</h3>
+                <div class="card mb-3 clearfix" ng-if="selected && (!selected.status || selected.status < 10) && !selected.cancelled">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0"><i class="bi bi-arrow-right"></i>&nbsp;{% trans "Vertrek" %}</h3>
                     </div>
-                    <div class="panel-body">
+                    <div class="card-body">
                         <form method="post" action="{% url 'ferry_depart' %}">
                             {% csrf_token %}
                             <input type="hidden" name="ferry" ng-value="ferry" />
@@ -41,15 +41,15 @@
                             <input type="hidden" name="status" value="5" />
                             <input type="submit" ng-if="selected" class="btn btn-success btn-ferry" value="Boot vertrekt" /> <br/>
                         </form>
-                        <a href="#" ng-click="openDelay()" class="btn btn-warning btn-ferry"><i class="glyphicon glyphicon-time"></i> Vertrek vertraagd</a> <br/>
+                        <a href="#" ng-click="openDelay()" class="btn btn-warning btn-ferry"><i class="bi bi-clock"></i> Vertrek vertraagd</a> <br/>
                     </div>
                 </div>
 
-                <div class="panel panel-default clearfix" ng-if="selected && (!selected.status || selected.status < 10)">
-                    <div class="panel-heading">
-                        <h3 class="panel-title"><i class="glyphicon glyphicon-pencil"></i>&nbsp;Rit wijzigen</h3>
+                <div class="card mb-3 clearfix" ng-if="selected && (!selected.status || selected.status < 10)">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0"><i class="bi bi-pencil"></i>&nbsp;Rit wijzigen</h3>
                     </div>
-                    <div class="panel-body">
+                    <div class="card-body">
                         <form method="post"  action="{% url 'ferry_full' %}">
                             {% csrf_token %}
                             <input type="hidden" name="ferry" ng-value="ferry" />
@@ -66,12 +66,12 @@
                         </form>
                     </div>
                 </div>
-                <div class="panel panel-default clearfix">
-                    <div class="panel-heading">
-                        <h3 class="panel-title"><i class="glyphicon glyphicon-home"></i>&nbsp;Uit de vaart</h3>
+                <div class="card mb-3 clearfix">
+                    <div class="card-header">
+                        <h3 class="card-title mb-0"><i class="bi bi-house"></i>&nbsp;Uit de vaart</h3>
                     </div>
-                    <div class="panel-body">
-                        <a ng-click="openSuspend()" class="btn btn-danger btn-ferry"><i class="glyphicon glyphicon-trash"></i> Uit vaart</a> <br/>
+                    <div class="card-body">
+                        <a ng-click="openSuspend()" class="btn btn-danger btn-ferry"><i class="bi bi-trash"></i> Uit vaart</a> <br/>
                         <form ng-if="selected.status < 5 && selected.cancelled" method="post" action="{% url 'ferry_recover' %}">
                             {% csrf_token %}
                             <input type="hidden" name="ferry" ng-value="ferry" />
@@ -95,17 +95,17 @@
                         'trip-selected' : trip == selected,
                          'trip-plain': trip != selected && (!trip.cancelled || trip.recovered ) }">
                 <strong>Rit {{ trip.journeynumber }}</strong> - {{ trip.departuretime|formatTime }}
-                <span class="label label-danger label-padded" ng-if="trip.delay">
-                    <i class="glyphicon glyphicon-time"></i>&nbsp;+{{ trip.delay }}
+                <span class="badge text-bg-danger label-padded" ng-if="trip.delay">
+                    <i class="bi bi-clock"></i>&nbsp;+{{ trip.delay }}
                 </span>
-                <span class="label label-primary label-padded" alt="Boot vol" title="Boot vol" ng-if="trip.full">
-                    <i class="glyphicon glyphicon-exclamation-sign"></i>
+                <span class="badge text-bg-primary label-padded" alt="Boot vol" title="Boot vol" ng-if="trip.full">
+                    <i class="bi bi-exclamation-circle-fill"></i>
                 </span>
-                <span class="label label-success label-padded" ng-if="trip.status > 1">
-                    <i class="glyphicon glyphicon-ok"></i>
+                <span class="badge text-bg-success label-padded" ng-if="trip.status > 1">
+                    <i class="bi bi-check-lg"></i>
                 </span>
-                <span class="label label-danger label-padded" alt="Rit opgeheven" title="Rit opgeheven" ng-if="trip.cancelled && !trip.recovered">
-                    <i class="glyphicon glyphicon-remove"></i>
+                <span class="badge text-bg-danger label-padded" alt="Rit opgeheven" title="Rit opgeheven" ng-if="trip.cancelled && !trip.recovered">
+                    <i class="bi bi-x-lg"></i>
                 </span>
 
             </div>
@@ -113,7 +113,7 @@
         {% endverbatim %}
 
         <script type="text/ng-template" id="modal_delay.html">
-            <form method="post" class="form form-horizontal" action="{% url 'ferry_delay' %}">
+            <form method="post" class="form" action="{% url 'ferry_delay' %}">
                 <div class="modal-header">
                     <h3 class="modal-title">{% trans "Vertraging" %}</h3>
                 </div>
@@ -121,17 +121,17 @@
                     {% csrf_token %}
                     <input type="hidden" name="ferry" ng-value="ferry" />
                     <input type="hidden" name="journeynumber" ng-value="selected.journeynumber" />
-                    <div class="form-group">
-                        <label for="delay" class="col-sm-2 control-label">{% trans "Rit" %}</label>
+                    <div class="row mb-3">
+                        <label for="delay" class="col-sm-2 col-form-label">{% trans "Rit" %}</label>
                         <div class="col-sm-10">
-                            <p class="form-control-static">{% verbatim %}{{ selected.journeynumber }} (Vertrek {{ selected.departuretime|formatTime }}){% endverbatim %}</p>
+                            <p class="form-control-plaintext">{% verbatim %}{{ selected.journeynumber }} (Vertrek {{ selected.departuretime|formatTime }}){% endverbatim %}</p>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="delay" class="col-sm-2 control-label">{% trans "Vertraging" %}</label>
+                    <div class="row mb-3">
+                        <label for="delay" class="col-sm-2 col-form-label">{% trans "Vertraging" %}</label>
                         <div class="col-sm-6">
                             <input type="input" class="form-control" name="delay" ng-value="selected.delay">
-                            <span class="help-block">{% trans "vertrekvertraging in seconden" %}</span>
+                            <span class="form-text">{% trans "vertrekvertraging in seconden" %}</span>
                         </div>
                     </div>
                 </div>
@@ -162,15 +162,14 @@
 
 {% block extra_js %}
 
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/core.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/widget.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/mouse.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/selectable.min.js' %}"></script>
-    <script src="{% static 'bower_components/angular/angular.min.js' %}"></script>
-    <script src="{% static 'bower_components/angular-resource/angular-resource.min.js' %}"></script>
-    <script src="{% static 'bower_components/angular-cookies/angular-cookies.min.js' %}"></script>
-    <script src="{% static 'bower_components/angular-bootstrap/ui-bootstrap.min.js' %}"></script>
-    <script src="{% static 'bower_components/angular-bootstrap/ui-bootstrap-tpls.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
+    <script src="{% static 'vendor/angular/angular.min.js' %}"></script>
+    <script src="{% static 'vendor/angular/angular-resource.min.js' %}"></script>
+    <script src="{% static 'vendor/angular/angular-cookies.min.js' %}"></script>
+    <script src="{% static 'vendor/angular/ui-bootstrap-tpls.min.js' %}"></script>
     <script src="{% static 'js/ferry.js' %}"></script>
 
 

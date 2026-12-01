@@ -7,5 +7,5 @@
 {% elif msg.get_message_duration > 1 and msg.get_message_duration < 365 %}
     {{ msg.messageendtime|date:"d-m-Y H:i" }}
 {% else %}
-    <span title="{% trans 'Tot bericht wordt verwijderd' %}"><i class="glyphicon glyphicon-trash"></i></span>
+    <span title="{% trans 'Tot bericht wordt verwijderd' %}"><i class="bi bi-trash"></i></span>
 {% endif %}

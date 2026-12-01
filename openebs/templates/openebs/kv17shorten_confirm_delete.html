@@ -10,10 +10,10 @@
   <div>
       <form method="post" action="{% url 'shorten_delete' object.pk %}">
           {% csrf_token %}
-          <button class="btn btn-danger pull-left">
-              <span class="glyphicon glyphicon-trash"></span> {% trans "Ja, intrekken" %}
+          <button class="btn btn-danger float-start">
+              <span class="bi bi-trash"></span> {% trans "Ja, intrekken" %}
           </button>
       </form>
-      <a href="{% url 'change_index' %}" class="btn btn-default pull-right">{% trans "Nee, terug" %}</a>
+      <a href="{% url 'change_index' %}" class="btn btn-outline-secondary float-end">{% trans "Nee, terug" %}</a>
   </div>
 {% endblock %}

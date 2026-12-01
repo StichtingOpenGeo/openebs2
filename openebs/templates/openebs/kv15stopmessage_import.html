@@ -14,7 +14,7 @@
         <label for="import-text" style="display:block;">Plak hier de xml-tekst: </label>
         <textarea id="import-text" name="import-text" style="display:block;" rows="25" cols="60">{{ importtext }}</textarea>
         <br>
-        <div class="form-group">
+        <div class="mb-3">
             {% csrf_token %}
             <input type="submit" class="btn btn-primary" id="import2" value="{% trans 'Importeren' %}"/>
         </div>
@@ -24,9 +24,9 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/core.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/widget.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/mouse.min.js' %}"></script>
-    <script src="{% static 'bower_components/jquery-ui/ui/minified/selectable.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
+    <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
     <script src="{% static 'js/import_msg.js' %}"></script>
 {% endblock %}
