@@ -36,6 +36,10 @@
             <li class="nav-item"><a class="nav-link" id="nav-ritaanpassing" href="{% url 'change_index' %}">
                 <i class="bi bi-signpost-split"></i> {% trans "Ritaanpassingen" %}</a></li>
             {% endif %}
+            {% if perms.openebs.add_change %}
+            <li class="nav-item"><a class="nav-link" id="nav-ritten" href="{% url 'trip_index' %}">
+                <i class="bi bi-list-ul"></i> {% trans "Ritten" %}</a></li>
+            {% endif %}
             {% if perms.ferry.add_ferrykv6messages %}
             <li class="nav-item"><a class="nav-link" id="nav-ferry" href="{% url 'ferry_home' %}">
                 <i class="bi bi-droplet"></i> {% trans "Veerboot" %}</a></li>

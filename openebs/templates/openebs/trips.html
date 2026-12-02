@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Ritten" %}{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="mb-0">{% trans "Ritten" %} <small class="text-body-secondary fs-5">{{ operating_day|date:"l j F" }}</small></h1>
+        <form method="get" action="{% url 'trip_index' %}" class="d-flex gap-2">
+            <label for="trip-line" class="visually-hidden">{% trans "Lijn" %}</label>
+            <select id="trip-line" name="lijn" class="form-select" onchange="this.form.submit()">
+                <option value="">{% trans "Kies een lijn" %}</option>
+                {% for option in lines %}
+                    <option value="{{ option.pk }}"{% if option == line %} selected{% endif %}>{{ option.publiclinenumber }} - {{ option.headsign }}</option>
+                {% endfor %}
+            </select>
+            <noscript><button type="submit" class="btn btn-primary">{% trans "Toon" %}</button></noscript>
+        </form>
+    </div>
+
+    {% if messages %}
+        <!-- Fixed to the corner: after an action the page jumps to the trip, which would scroll an alert out of view -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            {% for message in messages %}
+                <div class="toast show align-items-center border-0 text-bg-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}" aria-live="polite"{% if message.tags != 'error' %} data-bs-delay="5000" data-trip-toast{% endif %}>
+                    <div class="d-flex">
+                        <div class="toast-body">{{ message }}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="{% trans 'Sluiten' %}"></button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if not lines %}
+        <div class="alert alert-info">{% trans "Er rijden vandaag geen lijnen van je vervoerder." %}</div>
+    {% elif not line %}
+        <div class="alert alert-info">{% trans "Kies een lijn om de ritten van vandaag te zien." %}</div>
+    {% else %}
+        {% if company_cancelled %}
+            <div class="alert alert-warning">{% trans "Alle lijnen van je vervoerder zijn vandaag (deels) opgeheven." %} <a href="{% url 'change_index' %}" class="alert-link">{% trans "Bekijk de ritaanpassingen" %}</a></div>
+        {% elif line_cancelled %}
+            <div class="alert alert-warning">{% trans "Alle ritten van deze lijn zijn vandaag (deels) opgeheven." %} <a href="{% url 'change_index' %}" class="alert-link">{% trans "Bekijk de ritaanpassingen" %}</a></div>
+        {% endif %}
+
+        <p class="text-body-secondary">
+            {% blocktrans count trip_count=trip_count %}{{ trip_count }} rit vandaag{% plural %}{{ trip_count }} ritten vandaag{% endblocktrans %}{% if cancelled_count %}, <span class="text-danger">{{ cancelled_count }} {% trans "opgeheven" %}</span>{% endif %}
+        </p>
+
+        <div class="row">
+            {% for direction in directions %}
+                <div class="{% if directions|length > 2 %}col-lg-4{% else %}col-md-6{% endif %} mb-3">
+                    <div class="trip_header">{{ direction.label }}</div>
+                    {% for trip in direction.trips %}
+                        <div id="rit-{{ trip.journey.pk }}" class="trip trip-static{% if trip.cancelled %} trip-cancelled{% elif trip.departed %} trip-arrived{% endif %}">
+                            <span class="trip-time">{{ trip.departure }}</span>
+                            <span class="trip-number">{% trans "Rit" %} {{ trip.journey.journeynumber }}</span>
+                            <span class="trip-badges align-items-center">
+                                {% if trip.cancelled %}
+                                    <span class="badge text-bg-danger">{% trans "Opgeheven" %}</span>
+                                    <form method="post" action="{% url 'trip_restore' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="journey" value="{{ trip.journey.pk }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-counterclockwise"></i> {% trans "Herstellen" %}</button>
+                                    </form>
+                                {% else %}
+                                    {% if trip.departed %}<span class="badge text-bg-secondary">{% trans "Vertrokken" %}</span>{% endif %}
+                                    <form method="post" action="{% url 'trip_cancel' %}"
+                                          data-confirm="{% blocktrans with number=trip.journey.journeynumber time=trip.departure %}Rit {{ number }} ({{ time }}) opheffen?{% endblocktrans %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="journey" value="{{ trip.journey.pk }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i> {% trans "Opheffen" %}</button>
+                                    </form>
+                                {% endif %}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Success messages go away by themselves; errors stay until closed
+        document.querySelectorAll('[data-trip-toast]').forEach(function (toast) {
+            bootstrap.Toast.getOrCreateInstance(toast).show();
+        });
+
+        // Ask before cancelling: a single click sends the KV17 straight away
+        document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!window.confirm(form.dataset.confirm)) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+{% endblock %}
