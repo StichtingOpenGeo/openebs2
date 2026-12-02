@@ -1,31 +1,33 @@
 {% extends "base.html" %}
-{% load i18n leaflet_tags static %}
+{% load i18n static %}
 
 {% block title %}Kaart{% endblock %}
 
 {% block content_full_page %}
-    <div class="container-fluid row">
-        {% leaflet_map "map" callback="main_map_init" %}
-    </div>
+    <div id="map" class="map-fullpage"></div>
     <div id="autocomplete_holder">
         <input id="autocomplete" class="form-control" placeholder="Zoek een halte" >
     </div>
 {% endblock %}
 
 {% block extra_css %}
-    {% leaflet_css %}
+    <link rel="stylesheet" href="{% static 'vendor/maplibre-gl/maplibre-gl.css' %}">
 {% endblock %}
 
 {% block extra_js %}
-    {% leaflet_js %}
-    <script type="text/javascript" src="{% static 'js/leaflet.restoreview.js' %}"></script>
     <script type="text/javascript" src="{% static 'vendor/handlebars/handlebars.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'vendor/lodash/lodash.min.js' %}"></script>
     <script type="text/javascript" src="{% static 'vendor/typeahead/typeahead.bundle.min.js' %}"></script>
     {% include "openebs/snippet_autocomplete.html" %}
-    <script type="text/javascript">
+    <script type="module">
+        import * as stopmap from "{% static 'js/stopmap.js' %}";
+
         Handlebars.registerHelper('toLowerCase', function(str) {
             return str.toLowerCase();
+        });
+
+        Handlebars.registerHelper('makeScenarioMessageLink', function(num) {
+            return "{% url 'scenario_msg_view' scenario 999 %}".replace("999", num);
         });
 
         Handlebars.registerHelper('shorten', function(str) {
@@ -35,193 +37,85 @@
             return str;
         });
 
-        var stop_list = {}
-        var scenario = window.location.href.split('/')[4];
+        var table_template = Handlebars.compile($("#table-template").html());
+        var button_template = Handlebars.compile($("#button-template").html());
 
-        Handlebars.registerHelper('makeScenarioMessageLink', function(num) {
-            return "{% url 'scenario_msg_view' scenario 999 %}".replace("999", num);
-        });
-        (function() {
-            $('#map').css("height", ($(window).height() - $("nav.navbar").height()));
-            resize();
-            $(window).on("resize", resize);
+        var mapElement = document.getElementById('map');
+        stopmap.fillWindow(mapElement);
+        var map = stopmap.createMap(mapElement, {restoreView: true});
 
-            $('#autocomplete').bind('typeahead:select', function(ev, suggestion) {
-                leafletMap.setView(suggestion.location, 16, {animate: true});
-                if (suggestion.timingpointcode in markerIndex) {
-                    var popup = markerIndex[suggestion.timingpointcode];
-                    {# leafletMap.openPopup(popup)#}
-                } else {
-                    var colors = getColorsForDataownercode(suggestion.dataownercode);
-                    var marker = L.circleMarker(suggestion.location, {
-                        radius: 5,
-                        fillColor: colors[0],
-                        color: colors[1],
-                        weight: 2,
-                        opacity: 1,
-                        fillOpacity: 0.8
-                    });
-                    marker.bindPopup(button_template(suggestion))
-                    marker.addTo(leafletMap);
-                }
-                $('#autocomplete').typeahead('val', '');
-            });
+        var stopsOnMap = {};
+        var searchResults = {type: 'FeatureCollection', features: []};
 
-        })();
-
-        var mapmargin = 0;
-        var table_template, button_template;
-
-        function resize(){
-            if($(window).width()>=980){
-                $('#map').css("height", ($(window).height() - mapmargin));
-                $('#map').css("margin-top", -20);
-            } else{
-                $('#map').css("height", ($(window).height() - (mapmargin+12)));
-                $('#map').css("margin-top",-21);
-            }
+        // One colour per scenario message, keyed by message id
+        function messageColor(message_id) {
+            var rgb = [parseInt(60*(8*message_id)+250), parseInt(30*(2*message_id)), parseInt(50+(6*message_id))];
+            return "#" + rgb.map(function(c) {
+                return ('0' + c.toString(16)).slice(-2);
+            }).join('');
         }
 
-        function onMapFeature(feature, layer) {
-
-            if (feature.properties && feature.properties.name) {
-                var scenario = window.location.href.split('/')[4];
-                var popup = L.popup().setContent("<em>Data wordt geladen...</em>")
-                layer.bindPopup(popup);
-                layer.on('click', function(e) {
-                    var popup = e.target._popup;
-                    $.get("{% url 'scenariomsg_stop_json' scenario 999 %}".replace("999", feature.properties.timingpointcode)).done(function(data) {
-                        popup.setContent(table_template(_.merge(data, feature.properties)));
-                        popup.update();
-                    });
+        // userstopcode -> colour of the (last) message on that stop
+        function colorsByStop(messages) {
+            var byStop = {};
+            $.each(messages, function(message_id, stops) {
+                var color = messageColor(parseInt(message_id, 10));
+                $.each(stops, function(i, stop) {
+                    byStop[stop] = color;
                 });
-                markerIndex[feature.properties.timingpointcode] = popup;
-            }
+            });
+            return byStop;
         }
 
-        var halteMarkerOptions = {
-            radius: 10,
-            weight: 2,
-            opacity: 1,
-            fillOpacity: 0.8
-        };
-
-        var leafletMap;
-        var markerIndex = {}
-
-        setColorsForMessages(scenario);
-
-        function getColorsForDataownercode(dataownercode) {
-            switch (dataownercode) {
-                case "HTM":
-                    return ['#FF0000', '#000'];
-                case "VTN":
-                    return ['#FFF', '#E40E26'];
-                case "ARR":
-                    return ['#42AEB6', '#000'];
-                case "EBS":
-                    return ['#16C1F3', '#6CBD45'];
-                case "CXX":
-                    return ['#005758', '#C3F321'];
-                case "GVB":
-                    return ['#2569B3', '#FFF'];
-                case "RET":
-                    return ['#00477F', '#FF0000'];
-                case "QBUZZ":
-                    return ['#FF7C00', '#000'];
-                case "SYNTUS":
-                    return ['#FF9700', '#000066'];
-                case "ZTM":
-                    return ['#0096FF', "#000"];
-                case "WPD":
-                    return ['#FF4D00', "#000"];
-                case "DOEKSEN":
-                    return ['#0096FF', "#000"];
-                case "TESO":
-                    return ['#9FC5E8', "#000"];
-                default:
-                    return ["#FFFF00", "#000"];
-            }
+        function showScenarioMessages(feature, lngLat) {
+            var popup = stopmap.openPopup(map, lngLat, "<em>Data wordt geladen...</em>");
+            stopmap.fetchJSON("{% url 'scenariomsg_stop_json' scenario 999 %}".replace("999", feature.properties.timingpointcode)).then(function(data) {
+                popup.setHTML(table_template(_.merge(data, feature.properties)));
+            });
         }
 
-        function setColorsForMessages(scenario) {
-            // Download message_ids via Ajax and set color for scenario_message
-            // Create dict per stop
-            stop_list = {};
-
-            $.ajax("{% url 'scenario_message_ids' scenario=scenario %}", {
-                success : function(data, err, xhr) {
-                    var my_array = data.object;
-                    var x = Object.keys(my_array);
-                    var colordict = {};
-                    $.each(x, function(idx, message_id) {
-                        rgbcode = [];
-                        rgbcode.push(parseInt(60*(8*message_id)+250));
-                        rgbcode.push(parseInt(30*(2*message_id)));
-                        rgbcode.push(parseInt(50+(6*message_id)));
-
-                        red = (parseInt(rgbcode[0],10).toString(16)).slice(-2);
-                        green = (parseInt(rgbcode[1],10).toString(16)).slice(-2);
-                        blue = (parseInt(rgbcode[2],10).toString(16)).slice(-2);
-                        hexcolor = "#" + red + green + blue;
-                        colordict[message_id] = hexcolor;
-                    });
-                    stop_list = {};
-                    $.each(my_array, function(message_id, stops) {
-                        $.each(stops, function (i, stop) {
-                            stop_list[stop] = colordict[message_id]
-                        });
-                    });
-                }
-            })
-        }
-
-        function main_map_init (map, options) {
-            leafletMap = map;
-            if (!map.restoreView()) {
-                map.setView(new L.LatLng(52.05, 4.32), 12);
-            }
-
-            // Download GeoJSON via Ajax
-            var scenario = window.location.href.split('/')[4];
-
-            $.getJSON("{% url 'scenario_stops_ajax' scenario=scenario %}", function (myLayerData) {
-                function createHalteMarker (feature, lnglat) {
-                    var colors = getColorsForDataownercode(feature.properties.dataownercode);
-                    halteMarkerOptions.fillColor = stop_list[feature.properties.userstopcode];
-                    halteMarkerOptions.color = '#000';
-
-                    let myIcon = L.icon(halteMarkerOptions);
-                    return L.circleMarker(lnglat, halteMarkerOptions);
-                }
-                if (myLayerData.features.length > 0) {
-                    let myLayerOptions = {
-                        onEachFeature: onMapFeature,
-                        pointToLayer: createHalteMarker
-                    }
-                    group = L.geoJson(myLayerData, myLayerOptions);
-                    group.addTo(map);
+        Promise.all([
+            stopmap.whenLoaded(map),
+            stopmap.fetchJSON("{% url 'scenario_stops_ajax' scenario=scenario %}"),
+            stopmap.fetchJSON("{% url 'scenario_message_ids' scenario=scenario %}")
+        ]).then(function(results) {
+            var stops = results[1];
+            var stopColors = colorsByStop(results[2].object);
+            stops.features.forEach(function(feature) {
+                feature.properties.fillColor = stopColors[feature.properties.userstopcode];
+                feature.properties.strokeColor = '#000';
+                stopsOnMap[feature.properties.timingpointcode] = true;
+            });
+            stopmap.addStopLayer(map, 'stops', stops, {onClick: showScenarioMessages});
+            stopmap.addStopLayer(map, 'search', searchResults, {
+                radius: 5,
+                onClick: function(feature, lngLat) {
+                    stopmap.openPopup(map, lngLat, button_template(feature.properties));
                 }
             });
+        });
 
+        Promise.all([stopmap.whenLoaded(map), stopmap.fetchJSON("{% url 'scenario_bounds_ajax' scenario=scenario %}")]).then(function(results) {
+            stopmap.zoomToExtent(map, results[1].object.extent);
+        });
 
-            $.ajax("{% url 'scenario_bounds_ajax' scenario=scenario %}", {
-                success : function(data, err, xhr) {
-                    var array = data.object.extent,
-                            south = [array[1], array[0]],
-                            north = [array[3], array[2]];
-                    /* Extent of one point = point, therefore zoom close to it if just one point */
-                    if (south[0] === north[0] && south[1] === north[1]) {
-                        map.setView(new L.LatLng(south[0], south[1]), 18);
-                    } else {
-                        map.fitBounds([south, north]);
-                    }
-                }
-            })
-
-            table_template = Handlebars.compile($("#table-template").html());
-            button_template = Handlebars.compile($("#button-template").html());
-        }
+        $('#autocomplete').bind('typeahead:select', function(ev, suggestion) {
+            // Search results are [lat, lng]
+            var lngLat = [suggestion.location[1], suggestion.location[0]];
+            map.flyTo({center: lngLat, zoom: stopmap.ZOOM.stop});
+            if (!(suggestion.timingpointcode in stopsOnMap) && map.getSource('search')) {
+                var colors = stopmap.colorsForDataownercode(suggestion.dataownercode);
+                searchResults.features.push({
+                    type: 'Feature',
+                    id: searchResults.features.length,
+                    geometry: {type: 'Point', coordinates: lngLat},
+                    properties: _.assign(_.omit(suggestion, 'location'), {fillColor: colors[0], strokeColor: colors[1]})
+                });
+                map.getSource('search').setData(searchResults);
+                stopmap.openPopup(map, lngLat, button_template(suggestion));
+            }
+            $('#autocomplete').typeahead('val', '');
+        });
     </script>
     {% verbatim %}
     <script id="table-template" type="text/x-handlebars-template">

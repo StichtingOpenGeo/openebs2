@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static crispy_forms_tags leaflet_tags i18n %}
+{% load static crispy_forms_tags i18n %}
 
 {% block title %}{% trans "Scenario inplannen" %}{% endblock %}
 
@@ -54,7 +54,7 @@
                     <h3 class="card-title mb-0">{% trans "Haltes" %}</h3>
                 </div>
                 <div class="card-body">
-                    {% leaflet_map "scenario_map" callback="main_map_init" %}
+                    <div id="scenario_map" class="map-card"></div>
                 </div>
             </div>
         </div>
@@ -63,16 +63,24 @@
 {% endblock %}
 
 {% block extra_css %}
-    {% leaflet_css %}
+    <link rel="stylesheet" href="{% static 'vendor/maplibre-gl/maplibre-gl.css' %}">
 {% endblock %}
 
 {% block extra_js %}
-    {% leaflet_js %}
     <script src="{% static 'vendor/jquery-ui/core.min.js' %}"></script>
     <script src="{% static 'vendor/jquery-ui/widget.min.js' %}"></script>
     <script src="{% static 'vendor/jquery-ui/mouse.min.js' %}"></script>
     <script src="{% static 'vendor/jquery-ui/selectable.min.js' %}"></script>
     <script src="{% static 'js/plan_scenario.js' %}"></script>
+    <script type="module">
+        import * as stopmap from "{% static 'js/stopmap.js' %}";
+
+        var map = stopmap.createMap(document.getElementById('scenario_map'));
+        Promise.all([stopmap.whenLoaded(map), stopmap.fetchJSON("{% url 'scenario_stops_ajax' scenario.id %}")]).then(function(results) {
+            stopmap.addStopLayer(map, 'stops', results[1], {radius: 6});
+            stopmap.zoomToExtent(map, stopmap.collectionExtent(results[1]));
+        });
+    </script>
 {% endblock %}
 
 {% block js_init %}
@@ -81,16 +89,4 @@
     $('body').on('change', '#id_messagestarttime', function() {
         updateEndtime();
     });
-{% endblock %}
-
-{% block js %}
-    function main_map_init (map, options) {
-        map.setView(new L.LatLng(52.05, 4.32), 12);
-        var dataurl = "{% url 'scenario_stops_ajax' scenario.id %}";
-        $.getJSON(dataurl, function (data) {
-            group = L.geoJSON(data);
-            group.addTo(map);
-            map.fitBounds(group.getBounds());
-        });
-    }
 {% endblock %}
