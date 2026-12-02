@@ -321,3 +321,14 @@ span.stop-selection,span.trip-selection{
 .shortened {
     background: #eb34ba;
 }
+
+/* Message text on the detail pages */
+.message-quote {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--bs-primary);
+    background-color: var(--bs-tertiary-bg);
+    border-radius: 0 var(--bs-border-radius) var(--bs-border-radius) 0;
+    font-size: 1.05rem;
+    font-style: italic;
+}
