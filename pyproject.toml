@@ -7,7 +7,6 @@ requires-python = ">=3.9"
 dependencies = [
     "django>=4.2.0,<4.3",
     "psycopg2==2.9.10", # 2.9.9 does not build on Python 3.13
-    "django-floppyforms",
     "django-crispy-forms>=2.1.0,<2.2",
     "jsonfield==3.1.0", # Imported by kv1/models.py
     "django-geojson==4.0.0",
@@ -20,9 +19,6 @@ dependencies = [
     "lxml==6.1.0", # SIRI-SX push (utils/push.py, utils/siri_sx.py) and tests
     "crispy-bootstrap5==2024.2",
 ]
-
-[tool.uv.sources]
-django-floppyforms = { git = "https://github.com/jazzband/django-floppyforms.git" }
 
 [dependency-groups]
 dev = [

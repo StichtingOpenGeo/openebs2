@@ -1,0 +1,6 @@
+{% comment %}The ids are 1-based because the JS looks buttons up by them, e.g. #id_messagedurationtype_1{% endcomment %}<div class="btn-group flex-wrap" role="group">
+{% for group_name, group_choices, group_index in widget.optgroups %}{% for option in group_choices %}
+	<input type="radio" class="btn-check" autocomplete="off" id="{{ widget.attrs.id }}_{{ option.number }}" value="{{ option.value|stringformat:'s' }}" name="{{ widget.name }}"{% if widget.attrs.required %} required{% endif %}{% if option.selected %} checked{% endif %}>
+	<label class="btn btn-outline-primary" for="{{ widget.attrs.id }}_{{ option.number }}">{{ option.label }}</label>
+{% endfor %}{% endfor %}
+</div>

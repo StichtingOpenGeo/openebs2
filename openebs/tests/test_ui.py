@@ -8,13 +8,15 @@ references actually exists (there is no bower install step any more).
 import re
 from pathlib import Path
 
-import floppyforms.__future__ as forms
+from crispy_forms.utils import render_crispy_form
+from django import forms
 from django.contrib.auth.models import User
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from openebs.models import UserProfile
+from utils.widgets import TimeInput, ToggleButtons
 
 ROOT = Path(__file__).resolve().parents[2]
 APP_DIRS = ['openebs', 'kv1', 'ferry', 'openebs2', 'utils']
@@ -79,24 +81,41 @@ class TestStaticReferences(SimpleTestCase):
 
 
 class _WidgetForm(forms.Form):
-    priority = forms.ChoiceField(choices=[('1', 'Hoog'), ('2', 'Laag')], widget=forms.RadioSelect, initial='2')
+    priority = forms.ChoiceField(choices=[('1', 'Hoog'), ('2', 'Laag')], widget=ToggleButtons, initial='2')
     kind = forms.ChoiceField(choices=[('a', 'A'), ('b', 'B')], widget=forms.Select)
     text = forms.CharField(widget=forms.Textarea)
+    begin = forms.TimeField(widget=TimeInput)
 
 
-class TestFloppyformsWidgets(SimpleTestCase):
+class TestWidgets(SimpleTestCase):
+    """The forms render through crispy-forms, so check the widgets the way crispy renders them."""
+    def setUp(self):
+        self.html = render_crispy_form(_WidgetForm())
+
     def test_radio_renders_bootstrap5_toggle_buttons(self):
-        html = str(_WidgetForm()['priority'])
-        self.assertIn('class="btn-check"', html)
-        self.assertIn('class="btn btn-outline-primary"', html)
-        self.assertRegex(html, r'value="2"[^>]*checked')
-        self.assertNotIn('data-toggle', html)
+        self.assertIn('class="btn-check"', self.html)
+        self.assertIn('class="btn btn-outline-primary"', self.html)
+        self.assertRegex(self.html, r'value="2"[^>]*checked')
+        self.assertNotIn('form-check', self.html)  # crispy's own radio list
+        self.assertNotIn('data-toggle', self.html)
+
+    def test_radio_ids_start_at_1(self):
+        # add_msg.js and the halte picker look the buttons up by these ids
+        self.assertIn('id="id_priority_1" value="1"', self.html)
+        self.assertIn('id="id_priority_2" value="2"', self.html)
 
     def test_select_uses_form_select(self):
-        self.assertIn('class="form-select"', str(_WidgetForm()['kind']))
+        self.assertRegex(self.html, r'<select name="kind" class="[^"]*\bform-select\b')
 
     def test_textarea_uses_form_control(self):
-        self.assertIn('class="form-control"', str(_WidgetForm()['text']))
+        self.assertRegex(self.html, r'<textarea name="text"[^>]* class="[^"]*\bform-control\b')
+
+    def test_time_input_is_html5(self):
+        self.assertIn('<input type="time" name="begin"', self.html)
+
+    def test_one_class_attribute_per_widget(self):
+        for tag in re.findall(r'<(?:input|select|textarea)\b[^>]*>', self.html):
+            self.assertLessEqual(tag.count(' class="'), 1, tag)
 
 
 class TestPages(TestCase):

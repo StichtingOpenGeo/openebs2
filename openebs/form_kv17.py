@@ -3,7 +3,8 @@ import logging
 from crispy_forms.bootstrap import AccordionGroup, Accordion
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Submit, Layout, Hidden
-import floppyforms.__future__ as forms
+from django import forms
+from utils.widgets import TimeInput
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from kv1.models import Kv1Journey, Kv1JourneyDate, Kv1Line, Kv1Stop
@@ -23,20 +24,21 @@ log = logging.getLogger('openebs.forms')
 class Kv17ChangeForm(forms.ModelForm):
     # This is duplication, but should work
     operatingday = forms.ChoiceField(label=_("Datum"), required=True)
-    begintime_part = forms.TimeField(label=_('Ingangstijd'), required=False, widget=forms.TimeInput(format='%H:%M:%S'))
-    endtime_part = forms.TimeField(label=_('Eindtijd'), required=False, widget=forms.TimeInput(format='%H:%M:%S'))
+    begintime_part = forms.TimeField(label=_('Ingangstijd'), required=False, widget=TimeInput(format='%H:%M:%S'))
+    endtime_part = forms.TimeField(label=_('Eindtijd'), required=False, widget=TimeInput(format='%H:%M:%S'))
     reasontype = forms.ChoiceField(choices=REASONTYPE, label=_("Type oorzaak"), required=False)
     subreasontype = forms.ChoiceField(choices=SUBREASONTYPE, label=_("Oorzaak"), required=False)
     reasoncontent = forms.CharField(max_length=255, label=_("Uitleg oorzaak"), required=False,
-                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}))
+                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4}))
     advicetype = forms.ChoiceField(choices=ADVICETYPE, label=_("Type advies"), required=False)
     subadvicetype = forms.ChoiceField(choices=SUBADVICETYPE, label=_("Advies"), required=False)
     advicecontent = forms.CharField(max_length=255, label=_("Uitleg advies"), required=False,
-                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}))
+                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4}))
     monitoring_error = forms.ChoiceField(choices=MONITORINGERROR, required=False)
 
     def clean(self):
-        cleaned_data = super(Kv17ChangeForm, self).clean()
+        super(Kv17ChangeForm, self).clean()
+        cleaned_data = self.cleaned_data
         operatingday = parse_date(self.data['operatingday'])
         if operatingday is None:
             raise ValidationError(_("Er staan geen ritten in de database"))
@@ -758,23 +760,24 @@ class CancelLinesForm(forms.Form):
 
 class Kv17ShortenForm(forms.ModelForm):
     operatingday = forms.ChoiceField(label=_("Datum"), required=True)
-    begintime_part = forms.TimeField(label=_('Ingangstijd'), required=False, widget=forms.TimeInput(format='%H:%M:%S'))
-    endtime_part = forms.TimeField(label=_('Eindtijd'), required=False, widget=forms.TimeInput(format='%H:%M:%S'))
+    begintime_part = forms.TimeField(label=_('Ingangstijd'), required=False, widget=TimeInput(format='%H:%M:%S'))
+    endtime_part = forms.TimeField(label=_('Eindtijd'), required=False, widget=TimeInput(format='%H:%M:%S'))
     reasontype = forms.ChoiceField(choices=REASONTYPE, label=_("Type oorzaak"), required=False)
     subreasontype = forms.ChoiceField(choices=SUBREASONTYPE, label=_("Oorzaak"), required=False)
     reasoncontent = forms.CharField(max_length=255, label=_("Uitleg oorzaak"), required=False,
-                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}))
+                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4}))
     advicetype = forms.ChoiceField(choices=ADVICETYPE, label=_("Type advies"), required=False)
     subadvicetype = forms.ChoiceField(choices=SUBADVICETYPE, label=_("Advies"), required=False)
     advicecontent = forms.CharField(max_length=255, label=_("Uitleg advies"), required=False,
-                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}))
+                                    widget=forms.Textarea(attrs={'cols': 40, 'rows': 4}))
 
     """ allJourneysOfLine mag niet in een verzamelbericht voor een SHORTEN. Iedere journey krijgt een eigen melding """
 
     # TODO: doe een poging vervallen haltes wel een icoontje te geven in ons scherm  --> nu alleen rit icoontje gegeven (geen blokkade)
 
     def clean(self):
-        cleaned_data = super(Kv17ShortenForm, self).clean()
+        super(Kv17ShortenForm, self).clean()
+        cleaned_data = self.cleaned_data
         cleaned_data['recovered_changes'] = []
         operating_day = self.data['operatingday']
         if operating_day is None:

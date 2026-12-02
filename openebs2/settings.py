@@ -120,7 +120,6 @@ INSTALLED_APPS = (
     # 'openebs.apps.OpenebsConfig',
 
     # Libs
-    'floppyforms',
     'crispy_forms',
     'crispy_bootstrap5',
     # 'debug_toolbar',
