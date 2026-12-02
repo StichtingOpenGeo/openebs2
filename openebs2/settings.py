@@ -28,7 +28,6 @@ TIME_ZONE = 'Europe/Amsterdam'
 LANGUAGE_CODE = 'nl-nl'
 
 USE_I18N = True
-USE_L10N = True
 USE_TZ = True
 
 MEDIA_ROOT = ''

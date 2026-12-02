@@ -1,6 +1,6 @@
 from calendar import LocaleHTMLCalendar
 from itertools import groupby
-from django.utils.datetime_safe import date
+from datetime import date
 from openebs2.settings import CALENDAR_LOCALE
 
 

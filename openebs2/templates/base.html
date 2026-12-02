@@ -90,8 +90,9 @@
                 <li><a class="dropdown-item" href="{% url 'app_password_change' %}">
                     <i class="bi bi-person"></i> {% trans "Wachtwoord wijzigen" %}</a></li>
                 {% endif %}
-                <li><a class="dropdown-item" href="{% url 'app_logout' %}">
-                    <i class="bi bi-box-arrow-right"></i> {% trans "Uitloggen" %}</a></li>
+                <li><form method="post" action="{% url 'app_logout' %}">{% csrf_token %}
+                    <button type="submit" class="dropdown-item">
+                    <i class="bi bi-box-arrow-right"></i> {% trans "Uitloggen" %}</button></form></li>
               </ul>
             </li>
             {% endif %}

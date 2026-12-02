@@ -3,7 +3,9 @@ from __future__ import unicode_literals
 
 from django.db import migrations, models
 import datetime
-from django.utils.timezone import utc
+from datetime import timezone
+
+utc = timezone.utc  # django.utils.timezone.utc was removed in Django 5.0
 
 
 class Migration(migrations.Migration):

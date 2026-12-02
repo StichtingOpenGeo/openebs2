@@ -7,7 +7,7 @@ connection.use_debug_cursor = False
 
 from django.contrib.gis.geos import Point
 from django.core.management import BaseCommand, CommandError
-from django.utils.datetime_safe import datetime
+from datetime import datetime
 from kv1.models import Kv1Line, Kv1Stop, ImportStatus
 from django.utils.timezone import make_aware
 
