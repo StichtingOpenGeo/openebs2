@@ -156,6 +156,14 @@ class TestPages(TestCase):
             self.assertRegex(html, r'class="nav-link" id="%s"' % nav_id)
         self.assertIn('class="dropdown-item"', html)
 
+    def test_logout_posts(self):
+        # Django 5 only logs out on POST, so the navbar has to submit a form rather than follow a link
+        html = self.client.get(reverse('msg_index')).content.decode()
+        self.assertIn('<form method="post" action="%s">' % reverse('app_logout'), html)
+        response = self.client.post(reverse('app_logout'))
+        self.assertEqual(response.status_code, 302)
+        self.assertNotIn('_auth_user_id', self.client.session)
+
     def test_popovers_allow_tables(self):
         # The stop popovers render HTML tables, which Bootstrap 5's sanitizer strips by default.
         html = self.client.get(reverse('msg_index')).content.decode()

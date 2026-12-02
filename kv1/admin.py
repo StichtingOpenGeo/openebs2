@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.contrib.gis.admin import OSMGeoAdmin
+from django.contrib.gis.admin import GISModelAdmin
 from kv1.models import *
 
 
@@ -23,12 +23,13 @@ class DataOwnerAdmin(admin.ModelAdmin):
 admin.site.register(DataOwner, DataOwnerAdmin)
 
 
-class StopAdmin(OSMGeoAdmin):
+class StopAdmin(GISModelAdmin):
     model = Kv1Stop
     list_display = ('name', 'userstopcode', 'dataownercode')
     list_filter = ('dataownercode',)
     search_fields = ('name', 'userstopcode',)
-    default_zoom = 30
+    # OSMGeoAdmin's default_zoom = 30 was clamped to the deepest OpenStreetMap zoom level
+    gis_widget_kwargs = {'attrs': {'default_zoom': 18}}
 
 
 admin.site.register(Kv1Stop, StopAdmin)
