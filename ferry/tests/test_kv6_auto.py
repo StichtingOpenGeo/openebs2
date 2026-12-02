@@ -1,4 +1,6 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
+from unittest import mock
+
 from django.contrib.gis.geos import Point
 from django.core.management import call_command
 from django.test import TestCase
@@ -6,6 +8,16 @@ from django.test import TestCase
 from ferry.management.commands.sendkv6 import Command as SendKv6Command
 from ferry.models import FerryLine, FerryKv6Messages
 from kv1.models import Kv1Line, Kv1Stop, Kv1Journey, Kv1JourneyDate
+
+# The journeys below are scheduled relative to "now" and stored as seconds since midnight. Against the real clock,
+# "now + 2 hours" wraps past midnight late in the evening and the tests fail, so pin the clock to midday.
+FIXED_NOW = datetime.combine(date(2026, 6, 15), time(12, 0))
+
+
+class FixedDatetime(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return FIXED_NOW
 
 
 class TestFerryKv6Messages(TestCase):
@@ -26,21 +38,29 @@ class TestFerryKv6Messages(TestCase):
 
         # Going to need a few journeys
         j1 = Kv1Journey(dataownercode="WSF", line=cls.line, journeynumber=1, direction=1,
-                        scheduleref=1, departuretime=cls.calc(datetime.now()-timedelta(hours=2)), )
+                        scheduleref=1, departuretime=cls.calc(FIXED_NOW-timedelta(hours=2)), )
         j1.save()
         j2 = Kv1Journey(dataownercode="WSF", line=cls.line, journeynumber=2, direction=0,
-                        scheduleref=1, departuretime=cls.calc(datetime.now()-timedelta(minutes=19)))
+                        scheduleref=1, departuretime=cls.calc(FIXED_NOW-timedelta(minutes=19)))
         j2.save()
         j3 = Kv1Journey(dataownercode="WSF", line=cls.line, journeynumber=3, direction=1,
-                        scheduleref=1, departuretime=cls.calc(datetime.now()+timedelta(minutes=4)))
+                        scheduleref=1, departuretime=cls.calc(FIXED_NOW+timedelta(minutes=4)))
         j3.save()
         j4 = Kv1Journey(dataownercode="WSF", line=cls.line, journeynumber=4, direction=0,
-                        scheduleref=1, departuretime=cls.calc(datetime.now()+timedelta(hours=2)))
+                        scheduleref=1, departuretime=cls.calc(FIXED_NOW+timedelta(hours=2)))
         j4.save()
-        Kv1JourneyDate(journey=j1, date=datetime.now()).save()
-        Kv1JourneyDate(journey=j2, date=datetime.now()).save()
-        Kv1JourneyDate(journey=j3, date=datetime.now()).save()
-        Kv1JourneyDate(journey=j4, date=datetime.now()).save()
+        Kv1JourneyDate(journey=j1, date=FIXED_NOW).save()
+        Kv1JourneyDate(journey=j2, date=FIXED_NOW).save()
+        Kv1JourneyDate(journey=j3, date=FIXED_NOW).save()
+        Kv1JourneyDate(journey=j4, date=FIXED_NOW).save()
+
+    def setUp(self):
+        for target, replacement in (
+                ('ferry.management.commands.sendkv6.datetime', FixedDatetime),
+                ('ferry.management.commands.sendkv6.get_operator_date', lambda: FIXED_NOW.date())):
+            patcher = mock.patch(target, replacement)
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     @staticmethod
     def calc(time):
@@ -73,7 +93,7 @@ class TestFerryKv6Messages(TestCase):
     def test_send_delay_init(self):
         """ Test the case where we have a delay before we even get ready"""
         self.assertEqual(0, FerryKv6Messages.objects.count())
-        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=datetime.now(), journeynumber=3, delay=300)
+        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=FIXED_NOW, journeynumber=3, delay=300)
         delay_msg.save()
 
         call_command('sendkv6')
@@ -105,7 +125,7 @@ class TestFerryKv6Messages(TestCase):
         """ Test the case where we have a delay just before we depart
             journeynumber 2 was supposed to leave 19 minutes ago but is delayed by that much """
         self.assertEqual(0, FerryKv6Messages.objects.count())
-        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=datetime.now(), journeynumber=2, delay=19*60+30)
+        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=FIXED_NOW, journeynumber=2, delay=19*60+30)
         delay_msg.save()
 
         call_command('sendkv6')
@@ -124,7 +144,7 @@ class TestFerryKv6Messages(TestCase):
         Delay trip 1 by hour and 45 minutes, it was supposed to depart 2 hours ago and so hasn't yet arrived
         """
         self.assertEqual(0, FerryKv6Messages.objects.count())
-        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=datetime.now(), journeynumber=1, delay=(60+45)*60)
+        delay_msg = FerryKv6Messages(ferry=self.ferry, operatingday=FIXED_NOW, journeynumber=1, delay=(60+45)*60)
         delay_msg.save()
 
         call_command('sendkv6')
