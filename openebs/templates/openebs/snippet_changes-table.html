@@ -1,0 +1,44 @@
+{% load i18n %}{# The restored and expired tabs: the same table, with a button to apply the change again #}
+{% if changes %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>{% trans "Ritdatum" %}</th>
+                    <th>{% trans "Lijn" %}</th>
+                    <th>{% trans "Aanpassing" %}</th>
+                    <th>{% trans "Soort" %}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in changes %}
+                    <tr>
+                        <td class="text-nowrap">{{ msg.operatingday|date:"d-m-Y" }}</td>
+                        <td class="text-nowrap">
+                            {% if msg.line %}
+                                {{ msg.line.publiclinenumber }}{% if msg.line.lineplanningnumber != msg.line.publiclinenumber %} <span class="text-body-secondary">({{ msg.line.lineplanningnumber }})</span>{% endif %}
+                            {% else %}
+                                {% trans "Alle lijnen" %}
+                            {% endif %}
+                        </td>
+                        <td>{% include "openebs/snippet_change-description.html" %}</td>
+                        <td><div class="d-flex flex-wrap gap-1">{% include "openebs/snippet_change-badges.html" with as_type=True %}</div></td>
+                        <td class="text-end">
+                            {% if msg.journey and perms.openebs.add_change or msg.line and not msg.journey and perms.openebs.cancel_lines or not msg.line and perms.openebs.cancel_alllines %}
+                                <form method="post" action="{% url 'change_redo' msg.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary text-nowrap" title="{{ redo_title }}">
+                                        <i class="bi bi-arrow-repeat"></i> {% trans "Opnieuw" %}
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-body-secondary text-center py-4 mb-0"><em>{{ empty }}</em></p>
+{% endif %}

@@ -1,0 +1,13 @@
+{% load i18n filters %}{# What a change applies to: one trip, or all trips of a line or the operator in a time window #}
+{% if msg.journey %}
+    <span class="fw-semibold">{% trans "Rit" %} {{ msg.journey.journeynumber }}</span>
+    <span class="text-body-secondary">&middot; {% trans "vertrek" %} {{ msg.journey.departuretime|seconds_time|date:"H:i" }}</span>
+{% else %}
+    <span class="fw-semibold">{% if msg.line %}{% trans "Alle ritten" %}{% else %}{% trans "Alle ritten van vervoerder" %}{% endif %}</span>
+    <span class="text-body-secondary">&middot;
+        {% if msg.begintime and msg.endtime %}{% trans "van" %} {{ msg.begintime|date:"H:i" }} {% trans "tot" %} {{ msg.endtime|date:"H:i" }}
+        {% elif msg.begintime %}{% trans "vanaf" %} {{ msg.begintime|date:"H:i" }}
+        {% elif msg.endtime %}{% trans "tot" %} {{ msg.endtime|date:"H:i" }}
+        {% else %}{% trans "hele dag" %}{% endif %}
+    </span>
+{% endif %}

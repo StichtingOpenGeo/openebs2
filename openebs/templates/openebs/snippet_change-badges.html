@@ -1,0 +1,23 @@
+{% load i18n %}{% comment %}
+What kind of change this is, plus its options, as labelled badges instead of a column per icon.
+With as_type the cancel is named as a kind of change, for lists where it's no longer in effect.
+{% endcomment %}
+{% if msg.shorten_details.all %}
+    <a class="badge text-bg-warning text-decoration-none shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
+       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true"
+       data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
+        <i class="bi bi-scissors"></i> {% blocktrans count stops=msg.shorten_details.all|length %}Ingekort, {{ stops }} halte{% plural %}Ingekort, {{ stops }} haltes{% endblocktrans %}
+    </a>
+{% elif msg.monitoring_error %}
+    <span class="badge text-bg-secondary" title="{{ msg.get_monitoring_error_display }}"><i class="bi bi-slash-circle"></i> {% trans "Niet gevolgd" %}</span>
+{% elif msg.is_cancel and as_type %}
+    <span class="badge text-bg-light border"><i class="bi bi-x-lg"></i> {% trans "Opheffing" %}</span>
+{% elif msg.is_cancel %}
+    <span class="badge text-bg-danger"><i class="bi bi-x-lg"></i> {% trans "Opgeheven" %}</span>
+{% endif %}
+{% if not msg.showcancelledtrip and msg.is_cancel or not msg.showcancelledtrip and msg.shorten_details.all %}
+    <span class="badge text-bg-light border" title="{% trans 'De opgeheven rit of halte wordt niet getoond aan reizigers' %}"><i class="bi bi-eye-slash"></i> {% trans "Verborgen" %}</span>
+{% endif %}
+{% if msg.autorecover %}
+    <span class="badge text-bg-info" title="{% trans 'Wordt automatisch hersteld' %}"><i class="bi bi-arrow-left-right"></i> {% trans "Herstelt automatisch" %}</span>
+{% endif %}
