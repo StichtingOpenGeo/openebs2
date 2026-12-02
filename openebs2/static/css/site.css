@@ -277,6 +277,11 @@ span.stop-selection,span.trip-selection{
 .trip-static {
     cursor: default;
     scroll-margin-top: 5rem;  /* Room for the navbar when jumping back to the trip after an action */
+    gap: 6px 12px;
+    padding: 6px 8px 6px 12px;
+}
+.trip-static .trip-badges {
+    gap: 6px 10px;  /* A status badge and a button need more room between them than two badges do */
 }
 .trip-static:hover {
     border-color: transparent;
