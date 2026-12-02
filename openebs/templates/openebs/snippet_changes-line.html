@@ -1,113 +1,33 @@
-{% load i18n filters %}
-
-{% if line.grouper.publiclinenumber %}
-    {% if line.grouper.lineplanningnumber != line.grouper.publiclinenumber %}
-        <h4>{% trans "Lijn" %} {{ line.grouper.publiclinenumber }} ({{ line.grouper.lineplanningnumber }}) <small>{{ line.grouper.headsign }}</small></h4>
-    {% else %}
-        <h4>{% trans "Lijn" %} {{ line.grouper.publiclinenumber }} <small>{{ line.grouper.headsign }}</small></h4>
-    {% endif %}
-{% else %}
-<h4>{% trans "Alle lijnen" %}</h4>
-    {% trans "Alle ritten van vervoerder" as all_lines %}
-{% endif %}
-
-<table class="table table-sm table-bordered">
-  <tr>
-      <th class="col-sm-2" style="vertical-align:middle;">{% trans "Ritdatum" %}</th>
-      <th class="col-sm-4" style="vertical-align:middle;">{% trans "Ritnummer" %}</th>
-      <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-scissors" title="Ingekort"></span></td>
-      <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-slash-circle" title="Niet gevolgd"></span></td>
-      <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-eye-slash" title="Toon opgeheven rit niet"></span></td>
-      <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-arrow-left-right" title="Automatisch herstellen"></span></td>
-      <th class="col-sm-1"></th>
-  </tr>
-  {% for msg in line.list %}
-      <tr>
-          <td style="vertical-align:middle;">{{ msg.operatingday|date:"d-m-Y" }}</td>
-          <td style="vertical-align:middle;">
-            {% if msg.journey %}
-                {{ msg.journey.journeynumber }} <small>(Vertrek {{ msg.journey.departuretime|seconds_time|date:"H:i"}})</small>
-            {% elif all_lines %}
-                {{ all_lines }}
-                {% if msg.begintime and msg.endtime %}
-                    <small>(van {{ msg.begintime|date:"H:i" }} tot {{ msg.endtime|date:"H:i" }})</small>
-                {% elif msg.begintime %}
-                    <small>(vanaf {{ msg.begintime|date:"H:i" }})</small>
-                {% elif msg.endtime %}
-                    <small>(tot {{ msg.endtime|date:"H:i" }})</small>
-                {% else %}
-                    <small>(hele dag)</small>
+{% load i18n %}{# One card per line on the active tab, with a row per change #}
+<div class="card">
+    <div class="card-header d-flex align-items-baseline gap-2">
+        {% if line.grouper %}
+            <span class="fw-semibold text-nowrap">{% trans "Lijn" %} {{ line.grouper.publiclinenumber }}{% if line.grouper.lineplanningnumber != line.grouper.publiclinenumber %} <span class="text-body-secondary fw-normal">({{ line.grouper.lineplanningnumber }})</span>{% endif %}</span>
+            <span class="text-body-secondary text-truncate">{{ line.grouper.headsign }}</span>
+        {% else %}
+            <span class="fw-semibold">{% trans "Alle lijnen" %}</span>
+        {% endif %}
+        <span class="badge rounded-pill text-bg-secondary ms-auto">{{ line.list|length }}</span>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for msg in line.list %}
+            <li class="list-group-item d-flex align-items-center gap-3">
+                <div class="flex-grow-1">
+                    <div>{% include "openebs/snippet_change-description.html" %}</div>
+                    <div class="d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <span class="small text-body-secondary me-1">{{ msg.operatingday|date:"l j F" }}</span>
+                        {% include "openebs/snippet_change-badges.html" %}
+                    </div>
+                </div>
+                {% if msg.journey and perms.openebs.add_change or msg.line and not msg.journey and perms.openebs.cancel_lines or not msg.line and perms.openebs.cancel_alllines %}
+                    <form method="post" action="{% url 'change_delete' msg.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-secondary text-nowrap" title="{% trans 'Aanpassing terugdraaien: de rit rijdt weer volgens dienstregeling' %}">
+                            <i class="bi bi-arrow-counterclockwise"></i> {% trans "Terugdraaien" %}
+                        </button>
+                    </form>
                 {% endif %}
-            {% else %}
-              {% trans "Alle ritten" %}
-                {% if msg.begintime and msg.endtime %}
-                    <small>(van {{ msg.begintime|date:"H:i" }} tot {{ msg.endtime|date:"H:i" }})</small>
-                {% elif msg.begintime %}
-                    <small>(vanaf {{ msg.begintime|date:"H:i" }})</small>
-                {% elif msg.endtime %}
-                    <small>(tot {{ msg.endtime|date:"H:i" }})</small>
-                {% else %}
-                    <small>(hele dag)</small>
-                {% endif %}
-            {% endif %}
-          </td>
-          <td align="center" style="vertical-align:middle;" id="halte-count">
-              {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                   data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                   {{ msg.shorten_details.all | length }}
-                </a>
-              {% else %}
-                <a></a>
-              {% endif %}
-          </td>
-          <td align="center" style="vertical-align:middle;">
-              {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Niet gevolgd"></span>
-              {% else %}
-                <span></span>
-              {% endif %}
-          </td>
-          <td align="center" style="vertical-align:middle;">
-              {% if msg.is_cancel or msg.shorten_details.all %}
-                  {% if msg.showcancelledtrip %}
-                    <span></span>
-                  {% else %}
-                    <span class="bi bi-eye-slash" title="Toon opgeheven rit/halte niet"></span>
-              {% endif %}
-            {% endif %}
-          </td>
-          <td align="center" style="vertical-align:middle;">
-            {% if msg.autorecover %}
-                <span class="bi bi-arrow-left-right" title="Automatisch herstellen"></span></td>
-            {% else %}
-                <span></span>
-            {% endif %}
-          </td>
-          <td style="vertical-align:middle;">
-            {% if msg.journey and perms.openebs.add_change %}
-                <form method="post" action="{% url 'change_delete' msg.id %}">
-                    {% csrf_token %}
-                    <button class="btn btn-sm btn-danger float-end">
-                        <span class="bi bi-trash"></span>
-                    </button>
-                </form>
-            {% elif msg.line and perms.openebs.cancel_lines %}
-                <form method="post" action="{% url 'change_delete' msg.id %}">
-                    {% csrf_token %}
-                    <button class="btn btn-sm btn-danger float-end">
-                        <span class="bi bi-trash"></span>
-                    </button>
-                </form>
-            {% elif not msg.journey and not msg.line and perms.openebs.cancel_alllines %}
-                <form method="post" action="{% url 'change_delete' msg.id %}">
-                    {% csrf_token %}
-                    <button class="btn btn-sm btn-danger float-end">
-                        <span class="bi bi-trash"></span>
-                    </button>
-                </form>
-            {% endif %}
-          </td>
-      </tr>
-  {% endfor %}
-  </table>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

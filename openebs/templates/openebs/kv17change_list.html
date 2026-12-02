@@ -1,260 +1,81 @@
 {% extends "base.html" %}
-{% load i18n filters %}
+{% load i18n %}
 
 {% block title %}Ritaanpassingen{% endblock %}
 
 {% block content %}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="mb-0">{% trans "Ritaanpassingen" %}</h1>
+        {% if perms.openebs.add_change %}
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" href="{% url 'change_add' %}"><i class="bi bi-plus-lg"></i> {% trans "Nieuwe aanpassing" %}</a>
+                <a class="btn btn-outline-primary" href="{% url 'shorten_add' %}"><i class="bi bi-scissors"></i> {% trans "Nieuwe inkorting" %}</a>
+                <a class="btn btn-outline-secondary" href="{% url 'trip_index' %}"><i class="bi bi-list-ul"></i> {% trans "Per lijn" %}</a>
+            </div>
+        {% endif %}
+    </div>
 
-  <h1>{% trans "Ritaanpassingen" %}</h1>
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-actief" data-bs-toggle="tab" data-bs-target="#actief" type="button" role="tab" aria-controls="actief" aria-selected="true">
+                {% trans "Actief" %} <span class="badge rounded-pill text-bg-primary">{{ active_list|length }}</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-hersteld" data-bs-toggle="tab" data-bs-target="#hersteld" type="button" role="tab" aria-controls="hersteld" aria-selected="false">
+                {% trans "Teruggedraaid" %} <span class="badge rounded-pill text-bg-secondary">{{ recovered_list|length }}</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-verlopen" data-bs-toggle="tab" data-bs-target="#verlopen" type="button" role="tab" aria-controls="verlopen" aria-selected="false">
+                {% trans "Verlopen" %} <span class="badge rounded-pill text-bg-secondary">{{ archive_list|length }}</span>
+            </button>
+        </li>
+    </ul>
 
-  <h2>{% trans "Actieve aanpassingen" %}
-      {% if perms.openebs.add_change %}
-        <div class="btn-group" style="float: right;">
-            <a class="btn btn-success" href="{% url 'change_add' %}">
-                <span class="bi bi-plus-lg"></span> {% trans "Nieuwe aanpassing" %}
-            </a>
-            <a class="btn btn-warning" href="{% url 'shorten_add' %}">
-                <span class="bi bi-plus-lg"></span> {% trans "Nieuwe inkorting" %}
-            </a>
-            <a class="btn btn-secondary" href="{% url 'trip_index' %}">
-                <span class="bi bi-list-ul"></span> {% trans "Per lijn" %}
-            </a>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="actief" role="tabpanel" aria-labelledby="tab-actief" tabindex="0">
+            {% regroup active_list by line as line_active_changes %}
+            {% if line_active_changes %}
+                <div class="row row-cols-1 row-cols-lg-2 g-3 align-items-start">
+                    {% for line in line_active_changes %}
+                        <div class="col">{% include "openebs/snippet_changes-line.html" %}</div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-body-secondary text-center py-4 mb-0"><em>{% trans "Er zijn geen actieve aanpassingen" %}</em></p>
+            {% endif %}
         </div>
-      {% endif %}
-  </h2>
-  {% regroup active_list by line as line_active_changes %}
-  <div class="row">
-  {% if line_active_changes|length == 0 %}
-      <div class="col-md-12 col-lg-12 text-center"><em>{% trans "Geen berichten gevonden" %}</em></div>
-  {% else %}
-      <div class="col-md-6 col-lg-6">
-      {% if line_active_changes|rows_distributed:"2" %}
-          {% for line in line_active_changes|rows_distributed:"2"|first %}
-            {% include "openebs/snippet_changes-line.html" %}
-          {% endfor %}
-      {% endif %}
-      </div>
-      <div class="col-md-6 col-lg-6">
-      {% for line in line_active_changes|rows_distributed:"2"|last %}
-        {% include "openebs/snippet_changes-line.html" %}
-      {% endfor %}
-      </div>
-  {% endif %}
-</div>
-<h2>Herstelde Aanpassingen</h2>
-  <table class="table table-bordered table-sm">
-  <tr id="highlight">
-        <th class="col-sm-2">{% trans "Ritdatum" %}</th>
-        <th class="col-sm-2">{% trans "Begintijd" %}</th>
-        <th class="col-sm-2">{% trans "Eindtijd" %}</th>
-        <th class="col-sm-2">{% trans "Lijn" %}</th>
-        <th class="col-sm-5">{% trans "Rit" %}</th>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-scissors" title="Rit ingekort"></span></td>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-slash-circle" title="Niet gevolgd"></span></td>
-        <th class="col-sm-3">&nbsp;</th>
-  </tr>
-  {% for msg in recovered_list %}
-    <tr class="{% if msg.is_recovered %}warning{% endif %}">
-        <td style="vertical-align:middle;">{{ msg.operatingday|date:"d-m-Y" }}</td></td>
-        <td style="vertical-align:middle;">{% if msg.begintime %}{{ msg.begintime|time:"H:i" }}{% endif %}</td>
-        <td style="vertical-align:middle;">{% if msg.endtime %}{{ msg.endtime|time:"H:i" }}{% endif %}</td>
-        <td style="vertical-align:middle;">
-            {% if msg.line %}
-                {% if msg.line.lineplanningnumber != msg.line.publiclinenumber %}
-                    {{ msg.line.publiclinenumber }} ({{ msg.line.lineplanningnumber }})
-                {% else %}
-                    {{ msg.line.publiclinenumber }}
-                {% endif %}
-            {% else %}
-                {% trans "Alle lijnen van vervoerder" %}
-            {% endif %}
-        </td>
-        {% if msg.journey %}
-            <td style="vertical-align:middle;">{{ msg.journey.journeynumber }} <small>(Vertrek {{msg.journey.departuretime|seconds_time|date:"H:i"}})</small></td>
-            <td style="vertical-align:middle; align:center;" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Rit niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center">
-                {% if perms.openebs.add_change %}
-                <form method="post" action="{% url 'change_redo' msg.id %}">
-                    {% csrf_token %}
-                    <button class="btn">
-                        <span class="bi bi-arrow-repeat"></span>
-                    </button>
-                </form>
-                {% endif %}
-            </td>
-        {% elif msg.line %}
-            <td style="vertical-align:middle;">{% trans "Alle ritten" %}</td>
-            <td align="center" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Lijn niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-                {% if perms.openebs.cancel_lines %}
-                    <form method="post" action="{% url 'change_redo' msg.id %}">
-                        {% csrf_token %}
-                        <button class="btn">
-                            <span class="bi bi-arrow-repeat"></span>
-                        </button>
-                    </form>
-                {% endif %}
-            </td>
-        {% else %}
-            <td style="vertical-align:middle;">{% trans "Alle ritten van vervoerder" %}</td>
-            <td align="center" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Vervoerder niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-                {% if perms.openebs.cancel_alllines %}
-                    <form method="post" action="{% url 'change_redo' msg.id %}">
-                        {% csrf_token %}
-                        <button class="btn">
-                            <span class="bi bi-arrow-repeat"></span>
-                        </button>
-                    </form>
-                {% endif %}
-            </td>
-        {% endif %}
-    </tr>
-  {% empty %}
-      <tr><td colspan="8" class="text-center"><em>{% trans "Geen berichten gevonden" %}</em></td></tr>
-  {% endfor %}
-  </table>
+        <div class="tab-pane fade" id="hersteld" role="tabpanel" aria-labelledby="tab-hersteld" tabindex="0">
+            <p class="text-body-secondary small">{% trans "Aanpassingen van vandaag en later die zijn teruggedraaid. Met Opnieuw wordt de aanpassing weer verstuurd." %}</p>
+            {% trans "Er zijn geen teruggedraaide aanpassingen" as empty %}
+            {% trans "Aanpassing opnieuw toepassen" as redo_title %}
+            {% include "openebs/snippet_changes-table.html" with changes=recovered_list empty=empty redo_title=redo_title %}
+        </div>
+        <div class="tab-pane fade" id="verlopen" role="tabpanel" aria-labelledby="tab-verlopen" tabindex="0">
+            <p class="text-body-secondary small">{% trans "Aanpassingen van de afgelopen dagen waarvan de geldigheid voorbij is." %}</p>
+            {% trans "Er zijn geen verlopen aanpassingen" as empty %}
+            {% trans "Aanpassing opnieuw versturen" as redo_title %}
+            {% include "openebs/snippet_changes-table.html" with changes=archive_list empty=empty redo_title=redo_title %}
+        </div>
+    </div>
+{% endblock %}
 
-  <h2>Verlopen Aanpassingen</h2>
-  <table class="table table-bordered table-sm">
-  <tr id="highlight">
-        <th class="col-sm-2">{% trans "Ritdatum" %}</th>
-        <th class="col-sm-2">{% trans "Begintijd" %}</th>
-        <th class="col-sm-2">{% trans "Eindtijd" %}</th>
-        <th class="col-sm-2">{% trans "Lijn" %}</th>
-        <th class="col-sm-5">{% trans "Rit" %}</th>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-scissors" title="Rit ingekort"></span></td>
-        <td class="col-sm-1" align="center" style="vertical-align:middle;"><span class="bi bi-slash-circle" title="Niet gevolgd"></span></td>
-        <th class="col-sm-3">&nbsp;</th>
-  </tr>
-  {% for msg in archive_list %}
-    <tr class="{% if msg.is_recovered %}warning{% endif %}">
-        <td style="vertical-align:middle;">{{ msg.operatingday|date:"d-m-Y" }}</td></td>
-        <td style="vertical-align:middle;">{% if msg.begintime %}{{ msg.begintime|time:"H:i" }}{% endif %}</td>
-        <td style="vertical-align:middle;">{% if msg.endtime %}{{ msg.endtime|time:"H:i" }}{% endif %}</td>
-        <td style="vertical-align:middle;">
-            {% if msg.line %}
-                {% if msg.line.lineplanningnumber != msg.line.publiclinenumber %}
-                    {{ msg.line.publiclinenumber }} ({{ msg.line.lineplanningnumber }})
-                {% else %}
-                    {{ msg.line.publiclinenumber }}
-                {% endif %}
-            {% else %}
-                {% trans "Alle lijnen van vervoerder" %}
-            {% endif %}
-        </td>
-        {% if msg.journey %}
-            <td style="vertical-align:middle;">{{ msg.journey.journeynumber }} <small>(Vertrek {{msg.journey.departuretime|seconds_time|date:"H:i"}})</small></td>
-            <td style="vertical-align:middle; align:center;" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Rit niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center">
-                {% if perms.openebs.add_change %}
-                <form method="post" action="{% url 'change_redo' msg.id %}">
-                    {% csrf_token %}
-                    <button class="btn">
-                        <span class="bi bi-arrow-repeat"></span>
-                    </button>
-                </form>
-                {% endif %}
-            </td>
-        {% elif msg.line %}
-            <td style="vertical-align:middle;">{% trans "Alle ritten" %}</td>
-            <td align="center" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Lijn niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-                {% if perms.openebs.cancel_lines %}
-                    <form method="post" action="{% url 'change_redo' msg.id %}">
-                        {% csrf_token %}
-                        <button class="btn">
-                            <span class="bi bi-arrow-repeat"></span>
-                        </button>
-                    </form>
-                {% endif %}
-            </td>
-        {% else %}
-            <td style="vertical-align:middle;">{% trans "Alle ritten van vervoerder" %}</td>
-            <td align="center" id="halte-count">
-                {% if msg.shorten_details.all %}
-                <a class="shorten_halte-count btn btn-link" id="shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
-                       data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true" data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-                        {{ msg.shorten_details.all | length }}</a>
-                {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-            {% if msg.monitoring_error %}
-                <span class="bi bi-slash-circle" title="Vervoerder niet gevolgd"></span>
-            {% endif %}
-            </td>
-            <td align="center" style="vertical-align:middle;">
-                {% if perms.openebs.cancel_alllines %}
-                    <form method="post" action="{% url 'change_redo' msg.id %}">
-                        {% csrf_token %}
-                        <button class="btn">
-                            <span class="bi bi-arrow-repeat"></span>
-                        </button>
-                    </form>
-                {% endif %}
-            </td>
-        {% endif %}
-    </tr>
-  {% empty %}
-      <tr><td colspan="8" class="text-center"><em>{% trans "Geen berichten gevonden" %}</em></td></tr>
-  {% endfor %}
-  </table>
-  <p><small>{% trans "Rood = teruggedraaide aanpassing" %}</small></p>
+{% block extra_js %}
+    <script>
+        // Remember the open tab in the URL, so a reload or the back button returns to it
+        (function () {
+            var tab = document.getElementById('tab-' + location.hash.slice(1));
+            if (tab) {
+                bootstrap.Tab.getOrCreateInstance(tab).show();
+            }
+            document.querySelectorAll('[data-bs-toggle="tab"]').forEach(function (button) {
+                button.addEventListener('shown.bs.tab', function () {
+                    history.replaceState(null, '', button.dataset.bsTarget);
+                });
+            });
+        })();
+    </script>
 {% endblock %}
 
 {% block js_init %}
