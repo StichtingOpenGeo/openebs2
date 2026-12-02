@@ -124,8 +124,7 @@ class TestPages(TestCase):
         'msg_index', 'msg_map', 'msg_add', 'msg_import',
         'scenario_index', 'scenario_add',
         'change_index', 'change_add', 'shorten_add',
-        'ferry_home', 'filter_list', 'app_password_change',
-        # kv1_imports is left out: its calendar needs the nl_NL locale installed.
+        'ferry_home', 'filter_list', 'app_password_change', 'kv1_imports',
     ]
 
     @classmethod

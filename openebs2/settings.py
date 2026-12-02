@@ -224,8 +224,6 @@ LOGGING = {
     }
 }
 
-CALENDAR_LOCALE = 'nl_NL.UTF-8'
-
 # APPLICATION SPECIFIC SETTINGS
 
 # Operator day
