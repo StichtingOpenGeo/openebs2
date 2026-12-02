@@ -20,7 +20,7 @@ class TestViewPermissions(TestCase):
         cls.user = User.objects.create_user(username="test_permission", password="test")
         cls.user.user_permissions.add(Permission.objects.get(codename='view_messages'))
         cls.user.save()
-        p = UserProfile(user=cls.user, company='NS')  # Creating messages for Veolia
+        p = UserProfile(user=cls.user, company='NS')  # Creating messages for NS
         p.save()
 
     def setUp(self):
