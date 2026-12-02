@@ -9,7 +9,7 @@
         {% if perms.openebs.add_change %}
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-primary" href="{% url 'change_add' %}"><i class="bi bi-plus-lg"></i> {% trans "Nieuwe aanpassing" %}</a>
-                <a class="btn btn-outline-primary" href="{% url 'shorten_add' %}"><i class="bi bi-scissors"></i> {% trans "Nieuwe inkorting" %}</a>
+                <a class="btn btn-outline-primary" href="{% url 'shorten_add' %}"><i class="bi bi-arrow-bar-right"></i> {% trans "Nieuwe inkorting" %}</a>
                 <a class="btn btn-outline-secondary" href="{% url 'trip_index' %}"><i class="bi bi-list-ul"></i> {% trans "Per lijn" %}</a>
             </div>
         {% endif %}
