@@ -1,14 +1,31 @@
-from calendar import LocaleHTMLCalendar
+from calendar import HTMLCalendar
 from itertools import groupby
 from datetime import date
-from openebs2.settings import CALENDAR_LOCALE
+
+from django.utils.dates import MONTHS, WEEKDAYS_ABBR
 
 
-class CountCalendar(LocaleHTMLCalendar):
+class CountCalendar(HTMLCalendar):
+    """
+    Month calendar with a count per day.
+
+    Month and day names come from Django's translations rather than
+    LocaleHTMLCalendar, which calls locale.setlocale(): that fails on servers
+    without the locale installed and changes the locale for the whole process.
+    """
 
     def __init__(self, items):
-        super(CountCalendar, self).__init__(0, CALENDAR_LOCALE)
+        super(CountCalendar, self).__init__(firstweekday=0)
         self.counts = self.group_by_day(items)
+
+    def formatweekday(self, day):
+        return '<th class="%s">%s</th>' % (self.cssclasses_weekday_head[day], WEEKDAYS_ABBR[day])
+
+    def formatmonthname(self, theyear, themonth, withyear=True):
+        name = str(MONTHS[themonth])
+        if withyear:
+            name = '%s %s' % (name, theyear)
+        return '<tr><th colspan="7" class="%s">%s</th></tr>' % (self.cssclass_month_head, name)
 
     def formatday(self, day, weekday):
         if day != 0:
