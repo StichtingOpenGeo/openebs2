@@ -188,7 +188,7 @@ function renderTripCell(trip) {
     } else if ($.inArray(trip.id, cancelledJourneys) != -1) {
         out += '<span class="bi bi-exclamation-triangle float-end" title="Rit is opgeheven"></span>';
     } else if ($.inArray(trip.id, shortenedJourneys) != -1) {
-        out += '<span class="bi bi-arrow-bar-right float-end" title="Rit is al ingekort"></span>';
+        out += '<span class="bi bi-chevron-bar-right float-end" title="Rit is al ingekort"></span>';
     }
     out += "</td>";
     return out
