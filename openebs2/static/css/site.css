@@ -193,47 +193,85 @@ span.stop-selection,span.trip-selection{
 .tt-suggestion p {
     margin: 0;
 }
-.btn-ferry {
-    margin-bottom: 8px;
-    width: 90%;
-    margin-left: auto;
-    text-align: center;
-    margin-right: auto;
-}
+/* Ferry page: one row per trip, departure time first, state as labelled badges on the right */
 .trip_header {
-    font-size: 105%;
-    font-weight: bold;
+    font-weight: 600;
     text-align: center;
-    border-bottom: 2px solid #666;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid var(--bs-border-color);
 }
 .trip {
-    height: 28px;
-    padding: 4px;
-    margin: 4px 0;
-    width: 50%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;  /* Narrow columns put the badges on a second line instead of overflowing */
+    gap: 4px 8px;
+    padding: 5px 10px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid transparent;
+    border-left: 4px solid transparent;
+    border-radius: var(--bs-border-radius);
 }
-.trip-plain {
-    background-color: #f9f9f9;
+.trip:hover {
+    border-color: var(--bs-border-color);
 }
-.trip-arrived {
-    color: #ccc;
+.trip-time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
-.trip-departed {
-    /*background-color: #dff0d8 !important;*/
-    color: #5cb85c;
+.trip-number {
+    color: var(--bs-secondary-color);
+    font-size: 0.875em;
 }
-.trip-selected {
-    background-color: #b2dba1;
+.trip-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-left: auto;
 }
-.trip-selected.trip-departed {
-    color: #fff;
+.trip-arrived .trip-time, .trip-arrived .trip-number {
+    color: var(--bs-secondary-color);
+    font-weight: normal;
 }
-.trip-ready {
-    color: #00b3ee;
+.trip-cancelled {
+    background-color: var(--bs-danger-bg-subtle);
+    border-left-color: var(--bs-danger);
 }
-
-.label-padded {
-    margin-left: 4px;
+.trip-cancelled .trip-time {
+    text-decoration: line-through;
+    color: var(--bs-danger-text-emphasis);
+}
+.trip.trip-selected {
+    background-color: var(--bs-primary-bg-subtle);
+    border-color: var(--bs-primary);
+    border-left-color: var(--bs-primary);
+}
+@media (min-width: 768px) {
+    .ferry-actions {
+        position: sticky;
+        top: 1rem;
+    }
+}
+/* On phones the actions sit below both lists, so pin the selected trip's card to the bottom of the screen */
+@media (max-width: 767.98px) {
+    .ferry-selected-card {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1020;
+        margin-bottom: 0 !important;
+        border-radius: 0;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .ferry-has-selection {
+        padding-bottom: 260px;
+    }
 }
 
 #trips {

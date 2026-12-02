@@ -7,6 +7,10 @@ ferryApp.controller('TripListCtrl', ['$scope', '$cookies', '$uibModal', 'tripSer
     var ctrl = this;
     $scope.trips = [];
     $scope.selected = null;
+    // A cancel that was later recovered through KV17 counts as running again
+    $scope.isCancelled = function(trip) {
+        return !!trip && !!trip.cancelled && !trip.recovered;
+    };
     ctrl.select = function(trip) {
         if ( $scope.selected != trip) {
             $scope.selected = trip;
@@ -53,6 +57,10 @@ ferryApp.controller('TripListCtrl', ['$scope', '$cookies', '$uibModal', 'tripSer
             return;
         }
         tripService.getTrips(ferry_line, function(data) {
+            // Trips nobody has touched yet have no status; treat them as not departed so `status < 5` holds
+            angular.forEach([].concat(data.outward || [], data['return'] || []), function(trip) {
+                trip.status = trip.status || 0;
+            });
             $scope.trips = data;
         })
     }
@@ -92,9 +100,21 @@ ferryApp.filter('formatTime', function() {
         var extra = "";
         if (hours > 23) {
             hours = hours - 24
-            extra = " <em>(+1)</em>"
+            extra = " (+1)"
         }
         return ""+padTime(hours)+":"+padTime(minutes)+extra;
+    }
+});
+
+// Delay in seconds as "+5 min", or "+1:30" when it isn't whole minutes
+ferryApp.filter('formatDelay', function() {
+    return function(delay) {
+        var seconds = parseInt(delay);
+        var minutes = Math.floor(seconds / 60);
+        if (seconds % 60 == 0) {
+            return "+" + minutes + " min";
+        }
+        return "+" + minutes + ":" + padTime(seconds % 60);
     }
 });
 
