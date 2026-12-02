@@ -182,7 +182,7 @@ export function colorsForDataownercode(dataownercode) {
             return ['#42AEB6', '#000'];
         case 'EBS':
             return ['#16C1F3', '#6CBD45'];
-        case 'CXX':  // Transdev
+        case 'CXX':  // Transdev (CXX)
             return ['#FFF', '#E40E26'];
         case 'GVB':
             return ['#2569B3', '#FFF'];
