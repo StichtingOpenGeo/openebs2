@@ -17,14 +17,14 @@ class TestRidImporter(TestCase):
 
     #def testLinesSimple(self):
     #    # Setup model
-    #    l_a, created = Kv1Line.objects.get_or_create(dataownercode='VTN', lineplanningnumber=1048, defaults= { 'stop_map' : '{}' })
+    #    l_a, created = Kv1Line.objects.get_or_create(dataownercode='ARR', lineplanningnumber=1048, defaults= { 'stop_map' : '{}' })
     #
     #    self.assertEqual(Kv1Line.objects.count(), 1)
     #
     #    # Data
     #    lines = [
     #        ['operator_id','publiccode','name'],
-    #        ['VTN:1048','61','Gulpen - Vaals via Vijlen']
+    #        ['ARR:1048','61','Gulpen - Vaals via Vijlen']
     #    ]
     #    self.createTestFile('lines.csv', lines)
     #    self.createTestFile('stops.csv', [])
@@ -33,15 +33,15 @@ class TestRidImporter(TestCase):
     #
     #    self.testClass.handle('/tmp')
     #
-    #    line = Kv1Line.objects.get(dataownercode='VTN', lineplanningnumber=1048)
+    #    line = Kv1Line.objects.get(dataownercode='ARR', lineplanningnumber=1048)
     #    self.assertEqual(Kv1Line.objects.count(), 1)
     #    self.assertEqual(line.publiclinenumber, lines[1][1])
     #    self.assertEqual(line.headsign, lines[1][2])
 
     def testStopsSimple(self):
         # Setup model
-        map = '[{"right": {"id": "VTN_15023014", "name": "Geleen, Busstation Perron C"}, "left": {"id": "VTN_15023014", "name": "Geleen, Busstation Perron C"}}]'
-        l_a, created = Kv1Line.objects.get_or_create(dataownercode='VTN', lineplanningnumber=1049, defaults= { 'stop_map' : '{}' })
+        map = '[{"right": {"id": "ARR_15023014", "name": "Geleen, Busstation Perron C"}, "left": {"id": "ARR_15023014", "name": "Geleen, Busstation Perron C"}}]'
+        l_a, created = Kv1Line.objects.get_or_create(dataownercode='ARR', lineplanningnumber=1049, defaults= { 'stop_map' : '{}' })
         l_a.stop_map = map
         l_a.save()
 
@@ -51,50 +51,50 @@ class TestRidImporter(TestCase):
         # Data
         lines = [
             ['bison_id','publiccode','name'],
-            ['VTN:1049','62','Gulpen - Vaals'],
+            ['ARR:1049','62','Gulpen - Vaals'],
         ]
         stops = [
             ['operator_id','name','longitude','latitude','timingpointcode','quaycoderef'],
-            ['VTN:15023014','Busstation Perron C', '1', '2','15023014','NL:Q:15023014']  # Load an updated name
+            ['ARR:15023014','Busstation Perron C', '1', '2','15023014','NL:Q:15023014']  # Load an updated name
         ]
         self.createTestFile('openebs_lines.csv', lines)
         self.createTestFile('openebs_stops.csv', stops)
 
         call_command('import_rid', self.folder.name)
 
-        line = Kv1Line.objects.get(dataownercode='VTN', lineplanningnumber=1049)
+        line = Kv1Line.objects.get(dataownercode='ARR', lineplanningnumber=1049)
         self.assertEqual(Kv1Line.objects.count(), num_lines)
         self.assertEqual(line.publiclinenumber, lines[1][1])
         self.assertEqual(line.headsign, lines[1][2])
 
         self.assertEqual(Kv1Stop.objects.count(), num_stops+1)
-        stop = Kv1Stop.objects.filter(dataownercode='VTN', userstopcode='15023014')[0]
+        stop = Kv1Stop.objects.filter(dataownercode='ARR', userstopcode='15023014')[0]
         self.assertEqual(stop.name, stops[1][1])
         self.assertEqual(stop.location.x, float(stops[1][2]))
         self.assertEqual(stop.location.y, float(stops[1][3]))
 
     #def testJourneyStopsDatesSimple(self):
-    #    map = '[{"right": {"id": "VTN_15023010", "name": "Geleen, Busstation Perron A"}, "left": {"id": "VTN_15023010", "name": "Geleen, Busstation Perron A"}}]'
-    #    l_a, created = Kv1Line.objects.get_or_create(dataownercode='VTN', lineplanningnumber=1048, stop_map=map)
+    #    map = '[{"right": {"id": "ARR_15023010", "name": "Geleen, Busstation Perron A"}, "left": {"id": "ARR_15023010", "name": "Geleen, Busstation Perron A"}}]'
+    #    l_a, created = Kv1Line.objects.get_or_create(dataownercode='ARR', lineplanningnumber=1048, stop_map=map)
     #
     #    # Data
     #    lines = [
     #        ['operator_id','publiccode','name'],
-    #        ['VTN:1048','61','Gulpen - Vaals'],
+    #        ['ARR:1048','61','Gulpen - Vaals'],
     #    ]
     #    stops = [
     #        ['operator_id','name','longitude','latitude'],
-    #        ['VTN:15023010','Busstation Perron A', '1', '2'] # Load an updated name
+    #        ['ARR:15023010','Busstation Perron A', '1', '2'] # Load an updated name
     #    ]
     #    journey_stops = [
     #        ['journey_id','stop_sequence','userstopcode','arrival_time','departure_time','timepoint'],
-    #        ['VTN:1048:1', '1', 'VTN:15023010','59760','59880','f']
+    #        ['ARR:1048:1', '1', 'ARR:15023010','59760','59880','f']
     #    ]
     #    journey_dates = [
     #        ['privatecode', 'validdate'],
-    #        ['VTN:1048:1', '2013-12-01'],
-    #        ['VTN:1048:1', '2013-12-02'],
-    #        ['VTN:1048:1', '2013-12-03']
+    #        ['ARR:1048:1', '2013-12-01'],
+    #        ['ARR:1048:1', '2013-12-02'],
+    #        ['ARR:1048:1', '2013-12-03']
     #    ]
     #    self.createTestFile('lines.csv', lines)
     #    self.createTestFile('stops.csv', stops)
@@ -105,14 +105,14 @@ class TestRidImporter(TestCase):
     #
     #    self.assertEqual(Kv1Journey.objects.count(), 1)
     #    journey = Kv1Journey.objects.filter()[0]
-    #    self.assertEqual(journey.dataownercode, 'VTN')
+    #    self.assertEqual(journey.dataownercode, 'ARR')
     #    self.assertEqual(journey.line.lineplanningnumber, '1048')
     #    self.assertEqual(journey.journeynumber, 1)
     #    self.assertEqual(journey.dates.count(), 3)
     #    self.assertEqual([o.date.isoformat() for o in journey.dates.filter()],
     #                     ['2013-12-01', '2013-12-02', '2013-12-03'])
     #    self.assertEqual(journey.stops.count(), 1)
-    #    self.assertEqual(journey.stops.filter()[0].stop.dataownercode, 'VTN')
+    #    self.assertEqual(journey.stops.filter()[0].stop.dataownercode, 'ARR')
     #    self.assertEqual(journey.stops.filter()[0].stop.userstopcode, '15023010')
     #    self.assertEqual(journey.stops.filter()[0].stoporder, 1)
     #    self.assertEqual(journey.stops.filter()[0].targetarrival, time(17, 36))

@@ -175,7 +175,7 @@ class TestKv8Verify(TestCase):
         """
 
         stop_d = Kv1Stop(userstopcode=403, dataownercode='HTM', timingpointcode=3000403, quaycoderef='NL:Q:403', name="In Lutjebroek", location=Point(1, 1))
-        stop_e = Kv1Stop(userstopcode=999, dataownercode='VTN', timingpointcode=3000403, quaycoderef='NL:Q:403', name="In Lutjebrk", location=Point(1, 1))
+        stop_e = Kv1Stop(userstopcode=999, dataownercode='ARR', timingpointcode=3000403, quaycoderef='NL:Q:403', name="In Lutjebrk", location=Point(1, 1))
         stop_d.save()
         stop_e.save()
 
@@ -218,7 +218,7 @@ class TestKv8Verify(TestCase):
         self.assertEqual(msg.stops.all()[0].userstopcode, '403')
         self.assertEqual(msg.stops.all()[0].dataownercode, 'HTM')
         self.assertEqual(msg.stops.all()[1].userstopcode, '999')
-        self.assertEqual(msg.stops.all()[1].dataownercode, 'VTN')
+        self.assertEqual(msg.stops.all()[1].dataownercode, 'ARR')
 
 
     def test_message_add_some_missing(self):
