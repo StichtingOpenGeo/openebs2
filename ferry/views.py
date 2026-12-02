@@ -101,13 +101,14 @@ class FerrySuspendedView(AccessMixin, Kv17PushMixin, RedirectView):
         resp = super(FerrySuspendedView, self).get(request, *args, **kwargs)
         ferry_pk = self.request.POST.get('ferry', None)
         kv17_xml = FerryKv6Messages.cancel_all(ferry_pk)
+        # A RedirectView has no self.object, so log the ferry instead of a journey
         if len(kv17_xml) > 0 and self.push_message(''.join(kv17_xml)):
-            log.info("Sent KV17 ferry journey cancelled message to subscribers: %s" % self.object.journeynumber)
+            log.info("Sent KV17 ferry journeys cancelled message to subscribers for ferry %s" % ferry_pk)
         else:
             log.error("Failed to communicate KV17 ferry journey cancelled to subscribers: %s" % kv17_xml)
         kv15_xml = FerryKv6Messages.send_cancel_scenario(ferry_pk, self.request.user)
         if len(kv15_xml) > 0 and self.kv15_push.push_message(''.join(kv15_xml)):
-            log.info("Sent KV15 ferries cancelled stop scenario to subscribers: %s" % self.object.journeynumber)
+            log.info("Sent KV15 ferries cancelled stop scenario to subscribers for ferry %s" % ferry_pk)
         else:
             log.error("Failed to communicate KV15 ferries cancelled stop scenario to subscribers: %s" % kv15_xml)
         return resp
@@ -146,14 +147,14 @@ class FerryRecoveredView(AccessMixin, Kv17PushMixin, RedirectView):
             if output:
                 xml.append(output)
             else:
-                log.info("Couldn't delete message %s" % self.message)
+                log.info("Couldn't delete message %s" % message)
         if len(xml) > 0 and self.push_message(''.join(xml)):
             log.info("Sent KV17 ferry journey recovered message to subscribers: %s" % self.request.POST.get('journeynumber', None))
         else:
             log.error("Failed to communicate KV17 ferry journey cancelled to subscribers: %s" % xml)
 
         # Try to delete any KV15 message about less ferries
-        if messages[0].ferry and messages[0].ferry.scenario_cancelled:
+        if messages and messages[0].ferry.scenario_cancelled:
             kv15_xml = messages[0].ferry.scenario_cancelled.delete_all()
             if len(kv15_xml) > 0 and self.kv15_push.push_message(kv15_xml):
                 log.info("Sent KV15 delete for cancellation message: %s" % self.request.POST.get('journeynumber', None))
