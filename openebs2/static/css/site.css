@@ -273,7 +273,7 @@ span.stop-selection,span.trip-selection{
         padding-bottom: 260px;
     }
 }
-/* Ritten page: same rows as the ferry page, but the buttons do the work rather than clicking the row */
+/* Ritaanpassingen per lijn: same rows as the ferry page, but the buttons do the work rather than clicking the row */
 .trip-static {
     cursor: default;
     scroll-margin-top: 5rem;  /* Room for the navbar when jumping back to the trip after an action */

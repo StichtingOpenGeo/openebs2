@@ -67,10 +67,10 @@ urlpatterns = [
     re_path(r'^ritaanpassing/ritten-nietgevolgd.json$', NotMonitoredJourneyAjaxView.as_view(), name="notMonitored_journeys_ajax"),
     re_path(r'^ritaanpassing/lijnen-nietgevolgd.json$', NotMonitoredLinesAjaxView.as_view(), name="notMonitored_lines_ajax"),
 
-    # Simple per-line view to cancel and restore trips
-    re_path(r'^ritten$', TripListView.as_view(), name="trip_index"),
-    re_path(r'^ritten/opheffen$', TripCancelView.as_view(), name="trip_cancel"),
-    re_path(r'^ritten/herstellen$', TripRestoreView.as_view(), name="trip_restore"),
+    # Simple per-line view to cancel and restore trips, part of Ritaanpassingen
+    re_path(r'^ritaanpassing/lijn$', TripListView.as_view(), name="trip_index"),
+    re_path(r'^ritaanpassing/lijn/opheffen$', TripCancelView.as_view(), name="trip_cancel"),
+    re_path(r'^ritaanpassing/lijn/herstellen$', TripRestoreView.as_view(), name="trip_restore"),
 
     re_path(r'^ritinkorting/add', ShortenCreateView.as_view(), name="shorten_add"),
     re_path(r'^ritinkorting/(?P<pk>\d+)/bekijken', ShortenDetailsView.as_view(), name="shorten_view"),

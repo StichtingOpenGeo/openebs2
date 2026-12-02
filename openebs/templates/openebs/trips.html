@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "Ritten" %}{% endblock %}
+{% block title %}{% trans "Ritaanpassingen per lijn" %}{% endblock %}
 
 {% block content %}
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <h1 class="mb-0">{% trans "Ritten" %} <small class="text-body-secondary fs-5">{{ operating_day|date:"l j F" }}</small></h1>
+        <div>
+            <a href="{% url 'change_index' %}" class="link-secondary small"><i class="bi bi-arrow-left"></i> {% trans "Ritaanpassingen" %}</a>
+            <h1 class="mb-0">{% trans "Per lijn" %} <small class="text-body-secondary fs-5">{{ operating_day|date:"l j F" }}</small></h1>
+        </div>
         <form method="get" action="{% url 'trip_index' %}" class="d-flex gap-2">
             <label for="trip-line" class="visually-hidden">{% trans "Lijn" %}</label>
             <select id="trip-line" name="lijn" class="form-select" onchange="this.form.submit()">
