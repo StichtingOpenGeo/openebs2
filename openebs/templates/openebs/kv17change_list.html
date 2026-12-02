@@ -16,6 +16,9 @@
             <a class="btn btn-warning" href="{% url 'shorten_add' %}">
                 <span class="bi bi-plus-lg"></span> {% trans "Nieuwe inkorting" %}
             </a>
+            <a class="btn btn-secondary" href="{% url 'trip_index' %}">
+                <span class="bi bi-list-ul"></span> {% trans "Per lijn" %}
+            </a>
         </div>
       {% endif %}
   </h2>

@@ -1,5 +1,5 @@
 """
-A simple overview of today's trips on one line, where any trip can be cancelled or restored with a single click.
+Ritaanpassingen per lijn: a simple overview of today's trips on one line, where any trip can be cancelled or restored with a single click.
 
 Only sends KV17 (cancel/recover), so it works for any line without configuring stops, unlike the ferry page.
 """
