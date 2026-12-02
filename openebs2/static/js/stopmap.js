@@ -178,14 +178,12 @@ export function colorsForDataownercode(dataownercode) {
     switch (dataownercode) {
         case 'HTM':
             return ['#FF0000', '#000'];
-        case 'VTN':
-            return ['#FFF', '#E40E26'];
         case 'ARR':
             return ['#42AEB6', '#000'];
         case 'EBS':
             return ['#16C1F3', '#6CBD45'];
-        case 'CXX':
-            return ['#005758', '#C3F321'];
+        case 'CXX':  // Transdev
+            return ['#FFF', '#E40E26'];
         case 'GVB':
             return ['#2569B3', '#FFF'];
         case 'RET':
