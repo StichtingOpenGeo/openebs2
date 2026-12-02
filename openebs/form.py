@@ -6,7 +6,8 @@ from crispy_forms.bootstrap import AccordionGroup, Accordion
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Submit, Layout, Field, HTML, Div
 from django.utils.timezone import now, is_aware, make_aware
-import floppyforms.__future__ as forms
+from django import forms
+from utils.widgets import ToggleButtons
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from kv1.models import Kv1Stop, Kv1Line
@@ -83,25 +84,25 @@ class Kv15StopMessageForm(forms.ModelForm):
         exclude = ['messagecodenumber', 'status', 'stops', 'messagecodedate', 'isdeleted', 'id', 'dataownercode',
                    'user']
         widgets = {
-            'messagecontent': forms.Textarea(attrs={'cols': 50, 'rows': 6, 'class': 'col-lg-6', 'maxlength': 255}),
-            'reasoncontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'effectcontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'measurecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'advicecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
+            'messagecontent': forms.Textarea(attrs={'cols': 50, 'rows': 6, 'maxlength': 255}),
+            'reasoncontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'effectcontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'measurecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'advicecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
 
             # This is awful, but is neccesary because otherwise we don't get nice bootstrappy widgets
-            'messagepriority': forms.RadioSelect,
-            'messagedurationtype': forms.RadioSelect,
-            'messagetype': forms.RadioSelect,
+            'messagepriority': ToggleButtons,
+            'messagedurationtype': ToggleButtons,
+            'messagetype': ToggleButtons,
             'messagestarttime': forms.DateTimeInput,
             'messageendtime': forms.DateTimeInput,
-            'reasontype': forms.RadioSelect,
+            'reasontype': ToggleButtons,
             'subreasontype': forms.Select,
-            'effecttype': forms.RadioSelect,
+            'effecttype': ToggleButtons,
             'subeffecttype': forms.Select,
-            'measuretype': forms.RadioSelect,
+            'measuretype': ToggleButtons,
             'submeasuretype': forms.Select,
-            'advicetype': forms.RadioSelect,
+            'advicetype': ToggleButtons,
             'subadvicetype': forms.Select,
             'messagetimestamp': forms.DateTimeInput
         }
@@ -158,7 +159,7 @@ class Kv15ScenarioForm(forms.ModelForm):
         model = Kv15Scenario
         exclude = ['dataownercode']
         widgets = {
-            'description': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
+            'description': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -206,25 +207,25 @@ class Kv15ScenarioMessageForm(forms.ModelForm):
         exclude = ['dataownercode']
         widgets = {
             'scenario': forms.HiddenInput,
-            'messagecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'reasoncontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'effectcontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'measurecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
-            'advicecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4, 'class': 'col-lg-6'}),
+            'messagecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'reasoncontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'effectcontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'measurecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
+            'advicecontent': forms.Textarea(attrs={'cols': 40, 'rows': 4}),
 
             # This is awful, but is neccesary because otherwise we don't get nice bootstrappy widgets
-            'messagepriority': forms.RadioSelect,
-            'messagetype': forms.RadioSelect,
-            'messagedurationtype': forms.RadioSelect,
+            'messagepriority': ToggleButtons,
+            'messagetype': ToggleButtons,
+            'messagedurationtype': ToggleButtons,
             'messagestarttime': forms.DateTimeInput,
             'messageendtime': forms.DateTimeInput,
-            'reasontype': forms.RadioSelect,
+            'reasontype': ToggleButtons,
             'subreasontype': forms.Select,
-            'effecttype': forms.RadioSelect,
+            'effecttype': ToggleButtons,
             'subeffecttype': forms.Select,
-            'measuretype': forms.RadioSelect,
+            'measuretype': ToggleButtons,
             'submeasuretype': forms.Select,
-            'advicetype': forms.RadioSelect,
+            'advicetype': ToggleButtons,
             'subadvicetype': forms.Select
         }
 

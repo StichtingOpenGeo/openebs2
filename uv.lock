@@ -669,11 +669,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-floppyforms"
-version = "1.9.0"
-source = { git = "https://github.com/jazzband/django-floppyforms.git#3c019feda452407522b61c71c1df373c7cc6152c" }
-
-[[package]]
 name = "django-geojson"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -947,7 +942,6 @@ dependencies = [
     { name = "django-allauth", extra = ["socialaccount"] },
     { name = "django-braces" },
     { name = "django-crispy-forms" },
-    { name = "django-floppyforms" },
     { name = "django-geojson" },
     { name = "future" },
     { name = "jsonfield" },
@@ -972,7 +966,6 @@ requires-dist = [
     { name = "django-allauth", extras = ["socialaccount"] },
     { name = "django-braces", specifier = "==1.15.0" },
     { name = "django-crispy-forms", specifier = ">=2.1.0,<2.2" },
-    { name = "django-floppyforms", git = "https://github.com/jazzband/django-floppyforms.git" },
     { name = "django-geojson", specifier = "==4.0.0" },
     { name = "future", specifier = "==1.0.0" },
     { name = "jsonfield", specifier = "==3.1.0" },
