@@ -332,3 +332,10 @@ span.stop-selection,span.trip-selection{
     font-size: 1.05rem;
     font-style: italic;
 }
+.message-quote-count {
+    display: block;
+    text-align: right;
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+}
