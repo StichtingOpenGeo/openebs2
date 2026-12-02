@@ -3,26 +3,25 @@ name = "openebs2"
 version = "0.1.0"
 description = "Tool for posting KV15 messages"
 readme = "readme.md"
-requires-python = ">=3.9"
+requires-python = ">=3.14"
 dependencies = [
-    "django>=4.2.0,<4.3",
-    "psycopg2==2.9.10", # 2.9.9 does not build on Python 3.13
-    "django-crispy-forms>=2.1.0,<2.2",
-    "jsonfield==3.1.0", # Imported by kv1/models.py
-    "django-geojson==4.0.0",
-    "setuptools<81", # django-geojson 4.0.0 imports pkg_resources, dropped in setuptools 81 - see #236
+    "django>=5.2.8,<5.3", # 5.2 LTS; 5.2.8 is the first to support Python 3.14
+    "psycopg2==2.9.13",
+    "django-crispy-forms>=2.7,<2.8",
+    "jsonfield==3.2.0", # Imported by kv1/models.py
+    "django-geojson==4.2.0",
     "pyzmq", # Verification feed
-    "django-braces==1.15.0",
+    "django-braces==1.17.0",
     "future==1.0.0",
     "python-dateutil",
     "django-allauth[socialaccount]",
     "lxml==6.1.0", # SIRI-SX push (utils/push.py, utils/siri_sx.py) and tests
-    "crispy-bootstrap5==2024.2",
+    "crispy-bootstrap5==2026.9",
 ]
 
 [dependency-groups]
 dev = [
-    "django-stubs>=4.2,<4.3",
+    "django-stubs>=5.2,<5.3",
     "lxml-stubs>=0.5.1",
     "ty>=0.0.92",
 ]
