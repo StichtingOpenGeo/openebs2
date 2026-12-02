@@ -6,7 +6,7 @@ With as_type the cancel is named as a kind of change, for lists where it's no lo
     <a class="badge text-bg-warning text-decoration-none shorten_halte-count" href="{% url 'shorten_view' msg.id %}"
        data-bs-title="{% trans 'Vervallen haltes bij inkorting' %}" data-bs-html="true"
        data-bs-content="{% include 'openebs/snippet_halte-list_shorten.html' %}">
-        <i class="bi bi-scissors"></i> {% blocktrans count stops=msg.shorten_details.all|length %}Ingekort, {{ stops }} halte{% plural %}Ingekort, {{ stops }} haltes{% endblocktrans %}
+        <i class="bi bi-arrow-bar-right"></i> {% blocktrans count stops=msg.shorten_details.all|length %}Ingekort, {{ stops }} halte{% plural %}Ingekort, {{ stops }} haltes{% endblocktrans %}
     </a>
 {% elif msg.monitoring_error %}
     <span class="badge text-bg-secondary" title="{{ msg.get_monitoring_error_display }}"><i class="bi bi-slash-circle"></i> {% trans "Niet gevolgd" %}</span>
