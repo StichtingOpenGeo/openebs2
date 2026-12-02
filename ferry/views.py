@@ -94,7 +94,7 @@ class FerryCancelledView(AccessMixin, Kv17PushMixin, FerryUpdateView):
 class FerrySuspendedView(AccessMixin, Kv17PushMixin, RedirectView):
     permanent = False
     permission_required = 'openebs.add_change'
-    url = reverse_lazy('ferry_home')
+    url = reverse_lazy('ferry_home')  # ty: ignore[invalid-assignment]  # Django accepts a lazy URL; its stubs only allow str
     kv15_push = Kv15PushMixin()
 
     def get(self, request, *args, **kwargs):
@@ -132,7 +132,7 @@ class FerryFullView(AccessMixin, Kv6PushMixin, FerryUpdateView):
 class FerryRecoveredView(AccessMixin, Kv17PushMixin, RedirectView):
     permanent = False
     permission_required = 'openebs.add_change'
-    url = reverse_lazy('ferry_home')
+    url = reverse_lazy('ferry_home')  # ty: ignore[invalid-assignment]  # Django accepts a lazy URL; its stubs only allow str
     kv15_push = Kv15PushMixin()
 
     def post(self, request, *args, **kwargs):
