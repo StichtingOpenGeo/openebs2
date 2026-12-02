@@ -686,18 +686,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-leaflet"
-version = "0.29.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/e4/0e959aa9c6aecda47abf779875bbaaca0289b5e0dd49916e2d9b99396698/django-leaflet-0.29.1.tar.gz", hash = "sha256:102b6870f247611d43b052de54c55db6589ae1434e27234cb14d42ad7d5a56c4", size = 661014, upload-time = "2024-03-11T12:42:26.776Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/f2/355c4428388cc492a198a8c804baedb28a000da71204d1a6f1b2a992dbf9/django_leaflet-0.29.1-py3-none-any.whl", hash = "sha256:4c4108adec5aec9ed12285a711bddb877bfbacd31c0d83fdfeea48d4cd6d87c6", size = 681920, upload-time = "2024-03-11T12:42:24.087Z" },
-]
-
-[[package]]
 name = "django-stubs"
 version = "4.2.7"
 source = { registry = "https://pypi.org/simple" }
@@ -961,7 +949,6 @@ dependencies = [
     { name = "django-crispy-forms" },
     { name = "django-floppyforms" },
     { name = "django-geojson" },
-    { name = "django-leaflet" },
     { name = "future" },
     { name = "jsonfield" },
     { name = "lxml" },
@@ -987,7 +974,6 @@ requires-dist = [
     { name = "django-crispy-forms", specifier = ">=2.1.0,<2.2" },
     { name = "django-floppyforms", git = "https://github.com/jazzband/django-floppyforms.git" },
     { name = "django-geojson", specifier = "==4.0.0" },
-    { name = "django-leaflet", specifier = "==0.29.1" },
     { name = "future", specifier = "==1.0.0" },
     { name = "jsonfield", specifier = "==3.1.0" },
     { name = "lxml", specifier = "==6.1.0" },

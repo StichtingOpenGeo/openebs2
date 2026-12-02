@@ -123,7 +123,6 @@ INSTALLED_APPS = (
     'floppyforms',
     'crispy_forms',
     'crispy_bootstrap5',
-    'leaflet',
     # 'debug_toolbar',
 
     # Admin & tools
@@ -225,12 +224,6 @@ LOGGING = {
             'propagate': False,
         }
     }
-}
-
-# Django Leaflet
-LEAFLET_CONFIG = {
-    'TILES': 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    'RESET_VIEW': False
 }
 
 CALENDAR_LOCALE = 'nl_NL.UTF-8'
