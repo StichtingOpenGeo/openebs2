@@ -37,7 +37,10 @@
                         <dt class="col-sm-4">{% trans "Bericht" %}</dt>
                         <dd class="col-sm-8">
                             {% if o.message.messagecontent %}
-                                <blockquote class="message-quote">{{ o.message.messagecontent|linebreaksbr }}</blockquote>
+                                <blockquote class="message-quote">
+                                    {{ o.message.messagecontent|linebreaksbr }}
+                                    <small class="message-quote-count">{{ o.message.messagecontent|length }} {% trans "tekens" %}</small>
+                                </blockquote>
                             {% else %}
                                 <span class="text-body-secondary">[geen of overschrijf bericht]</span>
                             {% endif %}
