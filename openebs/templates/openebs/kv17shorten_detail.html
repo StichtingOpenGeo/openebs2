@@ -9,45 +9,40 @@
 <h2>{% trans "Ritinkorting" %}</h2>
 <div>
     <div class="row">
-        <div class="col-sm-6 col-lg-6">
+        <div class="col-lg-8 col-xxl-6">
             <div class="card mb-3 card-primary">
                 <div class="card-header">
                     <h3 class="card-title mb-0">{% trans "Omschrijving" %}</h3>
                 </div>
                 <div class="card-body">
-                    <div class="control-group row">
-                        <label class="col-sm-4">{% trans "Vervoerder" %}</label>
-                        <p class="form-control-plaintext col-sm-8">
-                            {{ object.dataownercode }}
-                        </p>
-                    </div>
-                    <div class="control-group row">
-                        <label class="col-sm-4">{% trans "Uitvoerdatum" %}</label>
-                        <p class="form-control-plaintext col-sm-8">
-                            {{ object.operatingday }}</p>
-                            <label class="col-sm-4">{% trans "Lijn" %}</label>
-                            <p class="form-control-plaintext col-sm-8">
-                                {% if object.line %}
-                                    {% if object.line.lineplanningnumber != object.line.publiclinenumber %}
-                                       {{ object.line.headsign }} ({{ object.line.publiclinenumber }} / {{object.line.lineplanningnumber}})</p>
-                                    {% else %}
-                                        {{ object.line.headsign }} ({{ object.line.publiclinenumber }})
-                                    {% endif %}</p>
-
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">{% trans "Vervoerder" %}</dt>
+                        <dd class="col-sm-8">{{ object.dataownercode }}</dd>
+                        <dt class="col-sm-4">{% trans "Uitvoerdatum" %}</dt>
+                        <dd class="col-sm-8">{{ object.operatingday }}</dd>
+                        <dt class="col-sm-4">{% trans "Lijn" %}</dt>
+                        <dd class="col-sm-8">
+                            {% if object.line %}
+                                {% if object.line.lineplanningnumber != object.line.publiclinenumber %}
+                                    {{ object.line.headsign }} ({{ object.line.publiclinenumber }} / {{ object.line.lineplanningnumber }})
                                 {% else %}
-                                    Hele vervoerder</p>
+                                    {{ object.line.headsign }} ({{ object.line.publiclinenumber }})
                                 {% endif %}
-
-                            <label class="col-sm-4">{% trans "Rit" %}</label>
-                            <p class="form-control-plaintext col-sm-8">
-                                {% if object.journey %}
-                                    {{ object.journey.journeynumber }} <small>(Vertrek {{object.journey.departuretime|seconds_time|date:"H:i"}})</small>
-                                {% else %}
-                                    Alle ritten
-                                {% endif %}</p>
-                            {% if not object.journey %}
-                            <label class="col-sm-4">{% trans "Van - tot" %}</label>
-                            <p class="form-control-plaintext col-sm-8">
+                            {% else %}
+                                Hele vervoerder
+                            {% endif %}
+                        </dd>
+                        <dt class="col-sm-4">{% trans "Rit" %}</dt>
+                        <dd class="col-sm-8">
+                            {% if object.journey %}
+                                {{ object.journey.journeynumber }} <small>(Vertrek {{ object.journey.departuretime|seconds_time|date:"H:i" }})</small>
+                            {% else %}
+                                Alle ritten
+                            {% endif %}
+                        </dd>
+                        {% if not object.journey %}
+                            <dt class="col-sm-4">{% trans "Van - tot" %}</dt>
+                            <dd class="col-sm-8">
                                 {% if object.begintime and object.endtime %}
                                     {{ object.begintime }} - {{ object.endtime }}
                                 {% elif object.begintime %}
@@ -56,11 +51,10 @@
                                     {{ object.created|time:"H:i" }} - {{ object.endtime }}
                                 {% else %}
                                     {{ object.created|time:"H:i" }} - 04:00 (+1)
-                                {% endif %}</p>
-                            {% endif %}
-
-
-                    </div>
+                                {% endif %}
+                            </dd>
+                        {% endif %}
+                    </dl>
                 </div>
             </div>
         </div>

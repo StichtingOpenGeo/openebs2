@@ -19,42 +19,38 @@
 </h2>
 <div>
     <div class="row">
-        <div class="col-sm-6 col-lg-6">
+        <div class="col-lg-8 col-xxl-6">
             <div class="card mb-3 card-primary">
                 <div class="card-header">
                     <h3 class="card-title mb-0">{% trans "Omschrijving" %}</h3>
                 </div>
                 <div class="card-body">
-                    <div class="control-group row">
-                        <label class="col-lg-4">{% trans "Scenario" %}</label>
-                        <p class="form-control-plaintext col-lg-8">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">{% trans "Scenario" %}</dt>
+                        <dd class="col-sm-8">
                             {{ object.dataownercode }} - {{ object.scenario }}
-                        </p>
-                    </div>
-                    <div class="control-group row">
-                        <label class="col-lg-4">{% trans "Bericht" %}</label>
-                        <p class="form-control-plaintext col-lg-8">
-                            {{ object.messagecontent|default_if_none:"[geen of overschrijf bericht]" }}<br /><br />
-                        </p>
-                    </div>
-                    <div class="control-group row">
-                        <label class="col-lg-4">{% trans "Type tijdsrooster" %}</label>
-                        <p class="form-control-plaintext col-lg-8">
+                        </dd>
+                        <dt class="col-sm-4">{% trans "Bericht" %}</dt>
+                        <dd class="col-sm-8">
+                            {% if object.messagecontent %}
+                                <blockquote class="message-quote">{{ object.messagecontent|linebreaksbr }}</blockquote>
+                            {% else %}
+                                <span class="text-body-secondary">[geen of overschrijf bericht]</span>
+                            {% endif %}
+                        </dd>
+                        <dt class="col-sm-4">{% trans "Type tijdsrooster" %}</dt>
+                        <dd class="col-sm-8">
                             {{ object.get_messagedurationtype_display }}
-                        </p>
-                    </div>
-                    <div class="control-group row">
-                        <label class="col-lg-4">{% trans "Type bericht" %}</label>
-                        <p class="form-control-plaintext col-lg-8">
+                        </dd>
+                        <dt class="col-sm-4">{% trans "Type bericht" %}</dt>
+                        <dd class="col-sm-8">
                             {{ object.get_messagetype_display }}
-                        </p>
-                    </div>
-                    <div class="control-group row">
-                        <label class="col-lg-4">{% trans "Prioriteit" %}</label>
-                        <p class="form-control-plaintext col-lg-8">
+                        </dd>
+                        <dt class="col-sm-4">{% trans "Prioriteit" %}</dt>
+                        <dd class="col-sm-8">
                             {{ object.get_messagepriority_display }}
-                        </p>
-                    </div>
+                        </dd>
+                    </dl>
                 </div>
             </div>
         </div>
