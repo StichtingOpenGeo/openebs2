@@ -134,6 +134,12 @@ SOCIALACCOUNT_PROVIDERS = {}
 # Turn off in local_settings to use plain Django accounts.
 SOCIAL_LOGIN_ENABLED = True
 
+# A Keycloak login whose verified email matches an existing local user logs in as that
+# user and links the two. Without this allauth sends them to a signup form that can
+# never be submitted, because the email is already taken.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {
