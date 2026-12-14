@@ -8,11 +8,17 @@ from openebs.models import UserProfile
 
 
 @receiver(user_logged_in)
-def user_logged_in_signal_handler(request, user, **kwargs):
+def user_logged_in_signal_handler(request, user, sociallogin=None, **kwargs):
     if not settings.SOCIAL_LOGIN_ENABLED:
         return  # No social account to read roles from
 
-    social_account = SocialAccount.objects.get(user=request.user)
+    if sociallogin is not None:
+        social_account = sociallogin.account
+    else:
+        # A user can hold more than one social account (e.g. one linked by email), so take the newest
+        social_account = SocialAccount.objects.filter(user=user).order_by('-last_login').first()
+    if social_account is None:
+        return  # Logged in without SSO: keep the permissions they have
     roles = social_account.extra_data.get('realm_access', {}).get('roles', [])
 
     permission_set = []
