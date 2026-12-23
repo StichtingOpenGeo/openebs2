@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% comment %}Renders allauth's pages (login, social signup, ...) inside the site layout instead of allauth's bare one.{% endcomment %}
+{% block title %}{% block head_title %}{% endblock head_title %}{% endblock title %}
+{% block extra_css %}{% block extra_head %}{% endblock extra_head %}{% endblock extra_css %}
+{% block content_full_page %}
+    <div class="container">
+        <div class="col-lg-8">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    {% block body %}{% block content %}{% endblock content %}{% endblock body %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content_full_page %}
+{% block extra_js %}{% block extra_body %}{% endblock extra_body %}{% endblock extra_js %}
